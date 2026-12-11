@@ -5,6 +5,7 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.*;
 import io.anuke.mindustry.Vars;
+import io.anuke.mindustry.core.PerfCounter;
 import io.anuke.mindustry.graphics.planet.PlanetRenderer;
 import io.anuke.mindustry.maps.SpaceCamera;
 import io.anuke.mindustry.maps.campaign.PlanetDefinition;
@@ -139,11 +140,13 @@ public class MenuBackground{
     }
 
     public void draw(float x, float y, float width, float height){
+        PerfCounter.menuBackground.begin();
         if(isSpace()){
             drawSpace(x, y, width, height);
         }else{
             drawShader(x, y, width, height);
         }
+        PerfCounter.menuBackground.end();
     }
 
     private void drawShader(float x, float y, float width, float height){

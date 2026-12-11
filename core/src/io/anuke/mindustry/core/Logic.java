@@ -311,11 +311,18 @@ public class Logic extends Module{
                 EntityQuery.collideGroups(bulletGroup, playerGroup);
                 EntityQuery.collideGroups(playerGroup, playerGroup);
 
+                PerfCounter.pathfinding.begin();
                 world.pathfinder.update();
+                PerfCounter.pathfinding.end();
+
                 infection.update();
+
+                PerfCounter.massAI.begin();
                 MassAI.update();
                 updateRtsAI();
+                PerfCounter.massAI.end();
 
+                PerfCounter.chunks.begin();
                 if(world.isOpenWorld() && world.chunks() != null){
                     world.chunks().update();
                 }
@@ -323,6 +330,7 @@ public class Logic extends Module{
                 if(world.isOpenWorld() && !headless && players.length > 0 && players[0] != null){
                     recenterOpenWorld();
                 }
+                PerfCounter.chunks.end();
             }
 
             if(!Net.client() && !world.isInvalidMap()){

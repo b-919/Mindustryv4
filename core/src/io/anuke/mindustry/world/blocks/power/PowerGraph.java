@@ -4,6 +4,7 @@ import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.LongSet;
 import com.badlogic.gdx.utils.ObjectSet;
 import com.badlogic.gdx.utils.Queue;
+import io.anuke.mindustry.core.PerfCounter;
 import io.anuke.mindustry.world.Tile;
 
 import static io.anuke.mindustry.Vars.threads;
@@ -35,6 +36,7 @@ public class PowerGraph{
         }
 
         lastFrameUpdated = threads.getFrameID();
+        PerfCounter.powerUpdate.begin();
 
         boolean charge = false;
 
@@ -63,6 +65,7 @@ public class PowerGraph{
         }
 
         if(totalInput + bufferInput <= 0.0001f || maxOutput + bufferOutput <= 0.0001f){
+            PerfCounter.powerUpdate.end();
             return;
         }
 
@@ -94,6 +97,8 @@ public class PowerGraph{
             }
             consumer.entity.power.amount += (consumer.block().powerCapacity - consumer.entity.power.amount) * outputSatisfied;
         }
+
+        PerfCounter.powerUpdate.end();
     }
 
     /**Returns whether any tile in this graph is currently storing usable power.*/

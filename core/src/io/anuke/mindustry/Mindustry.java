@@ -50,6 +50,9 @@ public class Mindustry extends ModuleCore{
 
     @Override
     public void render(){
+        //commit the previous frame before starting the next one, so the profiler always
+        //reads complete values instead of a half-finished current frame
+        PerfCounter.updateAll();
         threads.handleBeginRender();
         PerfCounter.frame.begin();
         super.render();

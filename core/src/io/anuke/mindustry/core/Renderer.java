@@ -279,6 +279,8 @@ public class Renderer extends RendererModule{
 
     @Override
     public void update(){
+        PerfCounter.render.begin();
+
         //TODO hack, find source of this bug
         Color.WHITE.set(1f, 1f, 1f, 1f);
 
@@ -345,6 +347,8 @@ public class Renderer extends RendererModule{
         if(!ui.chatfrag.chatOpen()){
             renderer.record(); //this only does something if GdxGifRecorder is on the class path, which it usually isn't
         }
+
+        PerfCounter.render.end();
     }
 
     /**
@@ -526,8 +530,6 @@ public class Renderer extends RendererModule{
 
     @Override
     public void draw(){
-        PerfCounter.render.begin();
-
         //lights are queued while effects draw this frame, so the previous frame's queue is dead
         Effects.clearLights();
 
@@ -559,15 +561,25 @@ public class Renderer extends RendererModule{
         blocks.drawFloor();
         PerfCounter.blocks.end();
 
+        PerfCounter.weather.begin();
         weatherRenderer.drawUnder();
+        PerfCounter.weather.end();
 
+        PerfCounter.effects.begin();
         drawAndInterpolate(groundEffectGroup, e -> e instanceof BelowLiquidTrait);
         drawAndInterpolate(puddleGroup);
         drawAndInterpolate(groundEffectGroup, e -> !(e instanceof BelowLiquidTrait));
+        PerfCounter.effects.end();
+
+        PerfCounter.overlays.begin();
         control.input(0).drawUnderUnitsAndBlocks();
+        PerfCounter.overlays.end();
 
+        PerfCounter.space.begin();
         drawSpaceBackground();
+        PerfCounter.space.end();
 
+        PerfCounter.blocks.begin();
         blocks.processBlocks();
         blocks.drawShadows();
         blocks.drawCachedLayers();
@@ -597,23 +609,37 @@ public class Renderer extends RendererModule{
         blocks.drawBlocks(Layer.overlay);
 
         drawDestroyedBlocks();
+        PerfCounter.blocks.end();
 
+        PerfCounter.units.begin();
         drawAllTeams(false);
+        PerfCounter.units.end();
 
+        PerfCounter.blocks.begin();
         blocks.skipLayer(Layer.turret);
         blocks.drawBlocks(Layer.tree);
         blocks.drawBlocks(Layer.laser);
+        PerfCounter.blocks.end();
 
+        PerfCounter.units.begin();
         drawFlyerShadows();
-
         drawAllTeams(true);
+        PerfCounter.units.end();
 
+        PerfCounter.bullets.begin();
         drawAndInterpolate(bulletGroup);
-        drawAndInterpolate(effectGroup);
+        PerfCounter.bullets.end();
 
+        PerfCounter.effects.begin();
+        drawAndInterpolate(effectGroup);
+        PerfCounter.effects.end();
+
+        PerfCounter.overlays.begin();
         overlays.drawBottom();
         drawAndInterpolate(playerGroup, p -> true, Player::drawBuildRequests);
+        PerfCounter.overlays.end();
 
+        PerfCounter.effects.begin();
         Graphics.beginShaders(Shaders.shield);
         shieldGroup.forEach(s -> {
             Shaders.shield.teamColor.set(s.getTeam().color);
@@ -629,8 +655,11 @@ public class Renderer extends RendererModule{
         });
         Graphics.endShaders();
         Draw.color();
+        PerfCounter.effects.end();
 
+        PerfCounter.overlays.begin();
         overlays.drawTop();
+        PerfCounter.overlays.end();
 
         // render bloom sources into the emission buffer for selective bloom
         if(bloom != null && Settings.getBool("bloom")){
@@ -646,6 +675,7 @@ public class Renderer extends RendererModule{
             drawLights();
             drawLightmap();
             PerfCounter.lights.end();
+            PerfCounter.post.begin();
             Graphics.surface();
             batch.end();
             // fog must run before bloom so pixelSurface contains the fogged scene
@@ -660,29 +690,38 @@ public class Renderer extends RendererModule{
                 blitPixelSurface();
                 batch.end();
             }
+            PerfCounter.post.end();
         }else if(showFog){
+            PerfCounter.post.begin();
             Graphics.surface();
             batch.end();
             fog.draw();
             if(postActive) drawPost();
+            PerfCounter.post.end();
         }else if(postActive){
+            PerfCounter.post.begin();
             Graphics.surface();
             batch.end();
             drawPost();
+            PerfCounter.post.end();
         }else{
+            PerfCounter.post.begin();
             Graphics.flushSurface();
             batch.end();
+            PerfCounter.post.end();
         }
 
         Graphics.beginCam();
         EntityDraw.setClip(false);
+        PerfCounter.weather.begin();
         weatherRenderer.drawOver();
+        PerfCounter.weather.end();
+        PerfCounter.overlays.begin();
         drawAndInterpolate(playerGroup, p -> !p.isDead() && !p.isLocal, Player::drawName);
+        PerfCounter.overlays.end();
         EntityDraw.setClip(true);
         Graphics.end();
         Draw.color();
-
-        PerfCounter.render.end();
     }
 
     /** Recomputes the world-space rectangle auxiliary passes may draw from. Called once per frame
@@ -1010,7 +1049,9 @@ public class Renderer extends RendererModule{
             return;
         }
 
+        PerfCounter.bloom.begin();
         bloom.render(pixelSurface.texture(), bloomSurface.texture());
+        PerfCounter.bloom.end();
 
         Gdx.gl.glEnable(GL20.GL_BLEND);
         Gdx.gl.glBlendFunc(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
