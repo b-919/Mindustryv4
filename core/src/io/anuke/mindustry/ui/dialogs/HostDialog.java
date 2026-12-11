@@ -27,14 +27,14 @@ public class HostDialog extends FloatingDialog{
 
         content().table(t -> {
             t.add("$text.name").padRight(10);
-            t.addField(Settings.getString("name"), text -> {
+            t.field(Settings.getString("name"), text -> {
                 player.name = text;
                 Settings.put("name", text);
                 Settings.save();
                 ui.listfrag.rebuild();
             }).grow().pad(8).get().setMaxLength(40);
 
-            ImageButton button = t.addImageButton("white", "clear-full", 40, () -> {
+            ImageButton button = t.imageButton("white", "clear-full", 40, () -> {
                 new ColorPickDialog().show(color -> {
                     player.color.set(color);
                     Settings.putInt("color-0", Color.rgba8888(color));
@@ -48,7 +48,7 @@ public class HostDialog extends FloatingDialog{
 
         content().add().width(65f);
 
-        content().addButton("$text.host", () -> {
+        content().button("$text.host", () -> {
             if(Settings.getString("name").trim().isEmpty()){
                 ui.showInfo("$text.noname");
                 return;
@@ -67,6 +67,6 @@ public class HostDialog extends FloatingDialog{
             });
         }).width(w).height(70f);
 
-        content().addButton("?", () -> ui.showInfo("$text.host.info")).size(65f, 70f).padLeft(6f);
+        content().button("?", () -> ui.showInfo("$text.host.info")).size(65f, 70f).padLeft(6f);
     }
 }

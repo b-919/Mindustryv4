@@ -23,6 +23,7 @@ import io.anuke.mindustry.type.Recipe;
 import io.anuke.mindustry.ui.IntFormat;
 import io.anuke.mindustry.ui.Minimap;
 import io.anuke.mindustry.ui.dialogs.FloatingDialog;
+import io.anuke.ucore.scene.ui.layout.Scl;
 import io.anuke.ucore.core.*;
 import io.anuke.ucore.graphics.Hue;
 import io.anuke.ucore.scene.Element;
@@ -76,10 +77,10 @@ public class HudFragment extends Fragment{
                     select.left();
                     select.defaults().size(dsize).left();
 
-                    menu = select.addImageButton("icon-menu", "clear", isize, ui.paused::show).get();
-                    flip = select.addImageButton("icon-arrow-up", "clear", isize, this::toggleMenus).get();
+                    menu = select.imageButton("icon-menu", "clear", isize, ui.paused::show).get();
+                    flip = select.imageButton("icon-arrow-up", "clear", isize, this::toggleMenus).get();
 
-                    select.addImageButton("icon-pause", "clear", isize, () -> {
+                    select.imageButton("icon-pause", "clear", isize, () -> {
                         if(Net.active()){
                             ui.listfrag.toggle();
                         }else{
@@ -94,7 +95,7 @@ public class HudFragment extends Fragment{
                         }
                     }).get();
 
-                    select.addImageButton("icon-settings", "clear", isize, () -> {
+                    select.imageButton("icon-settings", "clear", isize, () -> {
                         if(Net.active() && mobile){
                             if(ui.chatfrag.chatOpen()){
                                 ui.chatfrag.hide();
@@ -112,13 +113,13 @@ public class HudFragment extends Fragment{
                         }
                     }).get();
 
-                    select.addImageButton("icon-copy", "clear", isize, ui.schematics::show).get();
+                    select.imageButton("icon-copy", "clear", isize, ui.schematics::show).get();
 
-                    select.addImage("blank").color(Palette.accent).width(6f).fillY();
+                    select.image("blank").color(Palette.accent).width(6f).fillY();
                 });
 
                 cont.row();
-                cont.addImage("blank").height(6f).color(Palette.accent).fillX();
+                cont.image("blank").height(6f).color(Palette.accent).fillX();
                 cont.row();
             }
 
@@ -281,23 +282,23 @@ public class HudFragment extends Fragment{
         Array<UnitCommand> commands = input.getSelectedCommands();
         for(int i = 0; i < commands.size; i++){
             UnitCommand command = commands.get(i);
-            commandTable.addButton(command.localized(), "clear-partial", () -> input.setActiveCommand(command))
+            commandTable.button(command.localized(), "clear-partial", () -> input.setActiveCommand(command))
                 .size(78f, 42f).padLeft(i == 0 ? 0f : 4f)
                 .update(b -> b.setChecked(input.getActiveCommand() == command));
         }
 
-        commandTable.addButton(UnitCommand.stop.localized(), "clear-partial", input::stopSelectedUnits)
+        commandTable.button(UnitCommand.stop.localized(), "clear-partial", input::stopSelectedUnits)
             .size(78f, 42f).padLeft(4f);
 
         Array<UnitStance> stances = input.getSelectedStances();
         for(int i = 0; i < stances.size; i++){
             UnitStance stance = stances.get(i);
-            commandTable.addButton(stance.localized(), "clear-partial", () -> input.setSelectedStance(stance, !input.selectedHasStance(stance)))
+            commandTable.button(stance.localized(), "clear-partial", () -> input.setSelectedStance(stance, !input.selectedHasStance(stance)))
                 .size(96f, 42f).padLeft(4f)
                 .update(b -> b.setChecked(input.selectedHasStance(stance)));
         }
 
-        commandTable.addButton("Deselect", "clear-partial", input::clearUnitSelection)
+        commandTable.button("Deselect", "clear-partial", input::clearUnitSelection)
             .size(96f, 42f).padLeft(4f);
     }
 
@@ -314,7 +315,7 @@ public class HudFragment extends Fragment{
             }
         });
         table.margin(12);
-        table.addImage("icon-check").size(16*2).pad(3);
+        table.image("icon-check").size(16*2).pad(3);
         table.add(text).wrap().width(280f).get().setAlignment(Align.center, Align.center);
         table.pack();
 
@@ -416,7 +417,7 @@ public class HudFragment extends Fragment{
 
                 lastUnlockLayout.add(stack);
             }else{ //else, add a specific icon to denote no more space
-                lastUnlockLayout.addImage("icon-add");
+                lastUnlockLayout.image("icon-add");
             }
 
             lastUnlockLayout.pack();
@@ -429,7 +430,7 @@ public class HudFragment extends Fragment{
             setFillParent(false);
             getCell(content()).growX();
             content().margin(15).add(str).width(400f).wrap().get().setAlignment(Align.left, Align.left);
-            buttons().addButton("$text.continue", this::hide).size(140, 60).pad(4);
+            buttons().button("$text.continue", this::hide).size(140, 60).pad(4);
         }}.show();
     }
 
@@ -447,7 +448,7 @@ public class HudFragment extends Fragment{
         if(shown){
             shown = false;
             blockfrag.toggle(dur, in);
-            wavetable.actions(Actions.translateBy(0, (wavetable.getHeight() + Unit.dp.scl(dsize) + Unit.dp.scl(6)) - wavetable.getTranslation().y, dur, in));
+            wavetable.actions(Actions.translateBy(0, (wavetable.getHeight() + Scl.scl(dsize) + Scl.scl(6)) - wavetable.getTranslation().y, dur, in));
             infolabel.actions(Actions.translateBy(0, (wavetable.getHeight()) - wavetable.getTranslation().y, dur, in));
         }else{
             shown = true;
@@ -492,7 +493,7 @@ public class HudFragment extends Fragment{
     }
 
     private void addPlayButton(Table table){
-        table.right().addImageButton("icon-play", "right", 30f, () -> {
+        table.right().imageButton("icon-play", "right", 30f, () -> {
             if(Net.client() && players[0].isAdmin){
                 Call.onAdminRequest(players[0], AdminAction.wave);
             }else{

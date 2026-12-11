@@ -18,6 +18,7 @@ import io.anuke.mindustry.maps.campaign.PlanetDefinition;
 import io.anuke.mindustry.maps.campaign.PlanetMap;
 import io.anuke.mindustry.type.Item;
 import io.anuke.mindustry.type.Liquid;
+import io.anuke.ucore.scene.ui.layout.Scl;
 import io.anuke.ucore.util.Log;
 import io.anuke.ucore.graphics.Draw;
 import io.anuke.ucore.graphics.Fill;
@@ -29,7 +30,6 @@ import io.anuke.ucore.scene.event.Touchable;
 import io.anuke.ucore.scene.ui.ScrollPane;
 import io.anuke.ucore.scene.ui.layout.Cell;
 import io.anuke.ucore.scene.ui.layout.Table;
-import io.anuke.ucore.scene.ui.layout.Unit;
 import io.anuke.ucore.scene.utils.Cursors;
 import io.anuke.ucore.util.Bundles;
 import io.anuke.ucore.util.Mathf;
@@ -38,7 +38,7 @@ import io.anuke.ucore.core.Core;
 import static io.anuke.mindustry.Vars.world;
 
 public class SectorsDialog extends FloatingDialog{
-    private static final float sectorSize = Unit.dp.scl(32 * 5);
+    private static final float sectorSize = Scl.scl(32 * 5);
     private Sector selected;
     private Table sectorTable;
     private Table campaignTable;
@@ -136,7 +136,7 @@ public class SectorsDialog extends FloatingDialog{
 
         for(PlanetDefinition planet : CampaignRegistry.planets()){
             float buttonWidth = Math.max(180f, planet.name.length() * 15f + 36f);
-            campaignTable.addButton(planet.name, () -> {
+            campaignTable.button(planet.name, () -> {
                 if(!planet.campaign.equals(world.sectors.getActiveCampaign())){
                     world.sectors.setActiveCampaign(planet.campaign);
                     selectedPlanet = planet;
@@ -168,7 +168,7 @@ public class SectorsDialog extends FloatingDialog{
         for(io.anuke.mindustry.type.Item item : Vars.launchManager.getInventory().keys()){
             int amount = Vars.launchManager.getAmount(item);
             if(amount > 0){
-                items.addImage(item.region).size(8 * 3).padRight(4);
+                items.image(item.region).size(8 * 3).padRight(4);
                 items.add(amount + " / " + Vars.launchManager.getCapacity()).left().padRight(10);
                 if(++i % 2 == 0) items.row();
             }
@@ -203,7 +203,7 @@ public class SectorsDialog extends FloatingDialog{
         int i = 0;
         for(ObjectIntMap.Entry<Item> entry : stored.entries()){
             if(entry.value <= 0) continue;
-            storedTable.addImage(entry.key.getContentIcon()).size(8 * 3).padRight(4);
+            storedTable.image(entry.key.getContentIcon()).size(8 * 3).padRight(4);
             storedTable.add(entry.key.localizedName() + "  " + entry.value).left().padRight(10);
             if(++i % 2 == 0) storedTable.row();
         }
@@ -218,7 +218,7 @@ public class SectorsDialog extends FloatingDialog{
         resources.left();
         i = 0;
         for(Item item : ores){
-            resources.addImage(item.getContentIcon()).size(8 * 3).padRight(4);
+            resources.image(item.getContentIcon()).size(8 * 3).padRight(4);
             resources.add(item.localizedName()).left().padRight(10);
             if(++i % 2 == 0) resources.row();
         }
@@ -231,7 +231,7 @@ public class SectorsDialog extends FloatingDialog{
         liquidTable.left();
         i = 0;
         for(Liquid liquid : liquids){
-            liquidTable.addImage(liquid.getContentIcon()).size(8 * 3).padRight(4);
+            liquidTable.image(liquid.getContentIcon()).size(8 * 3).padRight(4);
             liquidTable.add(liquid.localizedName()).left().padRight(10);
             if(++i % 2 == 0) liquidTable.row();
         }
@@ -251,7 +251,7 @@ public class SectorsDialog extends FloatingDialog{
                 if(entry.value < 0.001f) continue;
                 Table row = new Table();
                 row.left();
-                row.addImage(entry.key.getContentIcon()).size(8 * 3).padRight(4);
+                row.image(entry.key.getContentIcon()).size(8 * 3).padRight(4);
                 row.add(entry.key.localizedName() + "  " + rate(entry.value) + "/min").left();
                 table.add(row).left();
                 table.row();
@@ -277,7 +277,7 @@ public class SectorsDialog extends FloatingDialog{
         sectorTable.defaults().pad(3);
         sectorTable.table(h -> {
             h.add(Bundles.format("text.sector", sector.x + ", " + sector.y)).expandX().left();
-            h.addImageButton("icon-info", "clear", 16 * 2, () -> showSectorInfo(sector)).right();
+            h.imageButton("icon-info", "clear", 16 * 2, () -> showSectorInfo(sector)).right();
         }).growX();
         sectorTable.row();
 
@@ -295,21 +295,21 @@ public class SectorsDialog extends FloatingDialog{
             boolean canDeploy = (selected.missions.size > 0 || selected.complete) && (view.isUnlocked(selected) || selected.hasSave());
 
             if(canDeploy){
-                Cell<?> cell = t.addImageTextButton(selected.hasSave() ? "$text.sector.resume" : "$text.sector.deploy", "icon-play", 10 * 3, () -> {
+                Cell<?> cell = t.imageTextButton(selected.hasSave() ? "$text.sector.resume" : "$text.sector.deploy", "icon-play", 10 * 3, () -> {
                     hide();
                     Vars.ui.loadLogic(() -> world.sectors.playSector(selected));
                 }).height(60f);
 
                 if(selected.hasSave()){
-                    t.addImageTextButton("$text.sector.abandon", "icon-cancel", 16 * 2, () ->
+                    t.imageTextButton("$text.sector.abandon", "icon-cancel", 16 * 2, () ->
                         Vars.ui.showConfirm("$text.confirm", "$text.sector.abandon.confirm", () -> {
                             world.sectors.abandonSector(selected);
                             selectSector(selected);
                         })
-                    ).width(sectorSize / Unit.dp.scl(1f)).height(60f);
-                    cell.width(sectorSize / Unit.dp.scl(1f));
+                    ).width(sectorSize / Scl.scl(1f)).height(60f);
+                    cell.width(sectorSize / Scl.scl(1f));
                 }else{
-                    cell.width(sectorSize * 2f / Unit.dp.scl(1f));
+                    cell.width(sectorSize * 2f / Scl.scl(1f));
                 }
             }else{
                 t.add("$text.sector.locked").color(Color.GRAY).pad(10);

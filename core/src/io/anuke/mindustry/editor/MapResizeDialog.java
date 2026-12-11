@@ -53,8 +53,8 @@ public class MapResizeDialog extends FloatingDialog{
         });
 
         buttons().defaults().size(200f, 50f);
-        buttons().addButton("$text.cancel", this::hide);
-        buttons().addButton("$text.editor.resize", () -> {
+        buttons().button("$text.cancel", this::hide);
+        buttons().button("$text.editor.resize", () -> {
             cons.accept(width, height);
             hide();
         });

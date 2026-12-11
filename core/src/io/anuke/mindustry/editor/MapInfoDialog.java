@@ -39,7 +39,7 @@ public class MapInfoDialog extends FloatingDialog{
 
         content().defaults().padTop(15);
 
-        name = content().addField(tags.get("name", ""), text -> {
+        name = content().field(tags.get("name", ""), text -> {
             tags.put("name", text);
         }).size(400, 55f).get();
         name.setMessageText("$text.unknown");
@@ -48,7 +48,7 @@ public class MapInfoDialog extends FloatingDialog{
 
         content().add("$text.editor.description").padRight(8).left();
 
-        description = content().addArea(tags.get("description", ""), "textarea", text -> {
+        description = content().area(tags.get("description", ""), "textarea", text -> {
             tags.put("description", text);
         }).size(400f, 140f).get();
 
@@ -56,7 +56,7 @@ public class MapInfoDialog extends FloatingDialog{
 
         content().add("$text.editor.author").padRight(8).left();
 
-        author = content().addField(tags.get("author", Settings.getString("mapAuthor", "")), text -> {
+        author = content().field(tags.get("author", Settings.getString("mapAuthor", "")), text -> {
             tags.put("author", text);
             Settings.putString("mapAuthor", text);
             Settings.save();
@@ -66,7 +66,7 @@ public class MapInfoDialog extends FloatingDialog{
         content().row();
 
         content().add().padRight(8).left();
-        content().addCheck("$text.editor.oregen", enabled -> {
+        content().check("$text.editor.oregen", enabled -> {
             tags.put("oregen", enabled ? "1" : "0");
         }).update(c -> c.setChecked(!tags.get("oregen", "0").equals("0"))).left();
 
@@ -74,7 +74,7 @@ public class MapInfoDialog extends FloatingDialog{
         content().add("$text.editor.oregen.info").color(Color.GRAY).wrap().width(400f).left();
 
         content().row();
-        content().addButton("Space Camera", () -> spaceCamera.show()).size(400f, 55f).left();
+        content().button("Space Camera", () -> spaceCamera.show()).size(400f, 55f).left();
 
         name.change();
         description.change();

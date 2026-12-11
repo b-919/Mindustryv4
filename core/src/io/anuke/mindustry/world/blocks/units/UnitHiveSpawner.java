@@ -65,7 +65,7 @@ public class UnitHiveSpawner extends Block {
             final int idx = i;
             UnitType type = types[i];
 
-            ImageButton button = cont.addImageButton("white", "clear-toggle", 24, () -> {
+            ImageButton button = cont.imageButton("white", "clear-toggle", 24, () -> {
                 addToQueue(tile, idx);
             }).size(38).group(group).get();
             button.getStyle().imageUp = new TextureRegionDrawable(type.iconRegion);
@@ -77,7 +77,7 @@ public class UnitHiveSpawner extends Block {
 
         table.add("Queue: " + entity.queue.size).pad(4f).row();
 
-        table.addImageButton("icon-cancel", "clear", 24, () -> cancelLast(tile)).pad(4f);
+        table.imageButton("icon-cancel", "clear", 24, () -> cancelLast(tile)).pad(4f);
     }
 
     @Override

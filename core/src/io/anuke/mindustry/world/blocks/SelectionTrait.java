@@ -29,7 +29,7 @@ public interface SelectionTrait{
         int i = 0;
 
         if(nullItem){
-            ImageButton button = cont.addImageButton("white", "clear-toggle", 24, () -> consumer.accept(null)).group(group).get();
+            ImageButton button = cont.imageButton("white", "clear-toggle", 24, () -> consumer.accept(null)).group(group).get();
             button.getStyle().imageUp = new TextureRegionDrawable(Draw.region("icon-nullitem"));
             button.setChecked(holder.get() == null);
 
@@ -39,7 +39,7 @@ public interface SelectionTrait{
         for(Item item : items){
             if(!control.unlocks.isUnlocked(item)) continue;
 
-            ImageButton button = cont.addImageButton("white", "clear-toggle", 24, () -> consumer.accept(item))
+            ImageButton button = cont.imageButton("white", "clear-toggle", 24, () -> consumer.accept(item))
                     .group(group).get();
             button.getStyle().imageUp = new TextureRegionDrawable(item.region);
             button.setChecked(holder.get() == item);

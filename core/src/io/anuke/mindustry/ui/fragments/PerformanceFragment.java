@@ -40,6 +40,11 @@ public class PerformanceFragment extends Fragment{
     private PerfText topText, bottomText;
     private float infoTimer, systemTimer;
 
+    //sampled off the render thread because some OS/JVM memory queries can block
+    private volatile long asyncHeapUsed, asyncHeapMax, asyncJvm = -1, asyncProcess = -1;
+    private volatile int asyncThreads;
+    private volatile float asyncCpu = -1f;
+
     public PerformanceFragment(){
         counterToColor.put(PerfCounter.frame, Color.WHITE);
         counterToColor.put(PerfCounter.update, Color.ORANGE);
@@ -89,7 +94,43 @@ public class PerformanceFragment extends Fragment{
             container.add(panel).left().top();
 
             buildContent();
+            startMetricsThread();
         });
+    }
+
+    /** Keeps expensive OS/JVM memory queries off the render thread. */
+    private void startMetricsThread(){
+        Thread thread = new Thread(() -> {
+            int ticks = 0;
+
+            while(true){
+                try{
+                    Runtime rt = Runtime.getRuntime();
+                    asyncHeapUsed = rt.totalMemory() - rt.freeMemory();
+                    asyncHeapMax = rt.maxMemory();
+                    asyncJvm = jvmMemoryBytes();
+                    asyncProcess = processMemoryBytes();
+                    asyncThreads = threadCount();
+
+                    //getProcessCpuLoad() can take tens of milliseconds on Windows, so query it less often
+                    if(ticks % 2 == 0){
+                        asyncCpu = cpuLoad();
+                    }
+                }catch(Throwable ignored){
+                }
+
+                ticks++;
+
+                try{
+                    Thread.sleep(1000L);
+                }catch(InterruptedException e){
+                    return;
+                }
+            }
+        }, "mindustry-perf-metrics");
+
+        thread.setDaemon(true);
+        thread.start();
     }
 
     private void buildContent(){
@@ -125,14 +166,14 @@ public class PerformanceFragment extends Fragment{
         float delta = Gdx.graphics.getDeltaTime();
         infoTimer -= delta;
         if(infoTimer <= 0f){
-            infoTimer = 0.1f;
+            infoTimer = 0.2f;
             updateTimings();
             topText.updateLayouts(Core.skin.getFont("default-font"));
         }
 
         systemTimer -= delta;
         if(systemTimer <= 0f){
-            systemTimer = 0.5f;
+            systemTimer = 1f;
             updateSystemInfo();
             bottomText.updateLayouts(Core.skin.getFont("default-font"));
         }
@@ -151,18 +192,17 @@ public class PerformanceFragment extends Fragment{
     }
 
     private void updateSystemInfo(){
-        Runtime rt = Runtime.getRuntime();
-        long used = rt.totalMemory() - rt.freeMemory();
-        long max = rt.maxMemory();
+        long used = asyncHeapUsed;
+        long max = asyncHeapMax;
         bottomText.lines[0] = "Heap: " + Strings.toFixed(used / 1024f / 1024f, 1) + " / " +
             Strings.toFixed(max / 1024f / 1024f, 1) + " MB (" + Strings.toFixed(used * 100f / Math.max(1L, max), 1) + "%)";
 
-        float cpu = cpuLoad();
-        long jvm = jvmMemoryBytes();
-        long process = processMemoryBytes();
+        float cpu = asyncCpu;
+        long jvm = asyncJvm;
+        long process = asyncProcess;
         bottomText.lines[1] = "JVM: " + Strings.toFixed(jvm / 1024f / 1024f, 1) + " MB" +
             (process < 0 ? "" : "   Process: " + Strings.toFixed(process / 1024f / 1024f, 1) + " MB") +
-            "   Threads: " + threadCount() + (cpu < 0f ? "" : "   CPU: " + Strings.toFixed(cpu, 1) + "%");
+            "   Threads: " + asyncThreads + (cpu < 0f ? "" : "   CPU: " + Strings.toFixed(cpu, 1) + "%");
 
         if(!world.isOpenWorld() || !(state.is(State.playing) || state.is(State.paused))){
             bottomText.lines[2] = "";

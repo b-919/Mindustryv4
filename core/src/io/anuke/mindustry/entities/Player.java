@@ -33,6 +33,7 @@ import io.anuke.mindustry.world.Tile;
 import io.anuke.mindustry.world.blocks.BuildBlock;
 import io.anuke.mindustry.world.blocks.Floor;
 import io.anuke.mindustry.world.blocks.storage.CoreBlock.CoreEntity;
+import io.anuke.ucore.scene.ui.layout.Scl;
 import io.anuke.ucore.core.*;
 import io.anuke.ucore.entities.EntityGroup;
 import io.anuke.ucore.entities.EntityQuery;
@@ -472,7 +473,7 @@ public class Player extends BaseUnit implements BuilderTrait, CarryTrait{
 
         boolean ints = Core.font.usesIntegerPositions();
         Core.font.setUseIntegerPositions(false);
-        Draw.tscl(0.25f / io.anuke.ucore.scene.ui.layout.Unit.dp.scl(1f));
+        Draw.tscl(0.25f / Scl.scl(1f));
         layout.setText(Core.font, name);
         Draw.color(0f, 0f, 0f, 0.3f);
         Draw.rect("blank", x, y + 8 - layout.height / 2, layout.width + 2, layout.height + 3);

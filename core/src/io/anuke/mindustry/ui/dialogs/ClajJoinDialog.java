@@ -22,7 +22,7 @@ public class ClajJoinDialog extends FloatingDialog{
 
         content().defaults().pad(4f);
         content().add("$text.claj.link").colspan(2).left().row();
-        linkField = content().addField(Settings.getString("claj-link", "claj://"), text -> {
+        linkField = content().field(Settings.getString("claj-link", "claj://"), text -> {
             Settings.putString("claj-link", text);
             Settings.save();
         }).colspan(2).width(330f).get();
@@ -31,7 +31,7 @@ public class ClajJoinDialog extends FloatingDialog{
         content().row();
 
         content().add("$text.claj.password").left();
-        passwordField = content().addField("", new TextField.TextFieldFilter.DigitsOnlyFilter(), text -> {
+        passwordField = content().field("", new TextField.TextFieldFilter.DigitsOnlyFilter(), text -> {
         }).width(120f).get();
         passwordField.setMaxLength(4);
         passwordField.setMessageText("$text.claj.password.optional");
@@ -41,8 +41,8 @@ public class ClajJoinDialog extends FloatingDialog{
         content().add("$text.claj.join.note").colspan(2).width(330f).wrap().left().row();
 
         buttons().defaults().size(170f, 60f).pad(4f);
-        buttons().addButton("$text.cancel", this::hide);
-        buttons().addButton("$text.ok", this::join);
+        buttons().button("$text.cancel", this::hide);
+        buttons().button("$text.ok", this::join);
     }
 
     private void join(){

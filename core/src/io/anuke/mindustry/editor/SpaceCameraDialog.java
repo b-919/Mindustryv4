@@ -122,14 +122,14 @@ public class SpaceCameraDialog extends FloatingDialog{
 
         Table topRow = new Table();
         topRow.setTouchable(Touchable.childrenOnly);
-        topRow.addButton("System: " + systemName(), this::showSystemSelector)
+        topRow.button("System: " + systemName(), this::showSystemSelector)
             .size(230f, 52f).pad(4f)
             .update(b -> b.setText("System: " + systemName()));
 
         Table top = new Table();
         top.setTouchable(Touchable.childrenOnly);
         for(PlanetDefinition def : camera.definitions()){
-            top.addButton(def.name, () -> {
+            top.button(def.name, () -> {
                 planet = def;
                 camera.planet = def.name;
                 resetToPlanet();
@@ -149,13 +149,13 @@ public class SpaceCameraDialog extends FloatingDialog{
 
         Table bottom = new Table();
         bottom.setTouchable(Touchable.childrenOnly);
-        bottom.addButton(camera.attached ? "Orbit Body" : "Free Camera", this::toggleMode)
+        bottom.button(camera.attached ? "Orbit Body" : "Free Camera", this::toggleMode)
             .size(150f, 52f).pad(4f)
             .update(b -> b.setText(camera.attached ? "Orbit Body" : "Free Camera"));
-        bottom.addButton("Solar System View", this::frameSystem).size(190f, 52f).pad(4f);
-        bottom.addButton("Back", this::hide).size(150f, 52f).pad(4f);
-        bottom.addButton("Focus Body", this::resetToPlanet).size(150f, 52f).pad(4f);
-        bottom.addButton("Save", () -> {
+        bottom.button("Solar System View", this::frameSystem).size(190f, 52f).pad(4f);
+        bottom.button("Back", this::hide).size(150f, 52f).pad(4f);
+        bottom.button("Focus Body", this::resetToPlanet).size(150f, 52f).pad(4f);
+        bottom.button("Save", () -> {
             renderer.copySpaceAnglesTo(camera.planetOrbitAngles, camera.planetRotationAngles);
             camera.write(tags.get());
             if(saved != null){
@@ -199,12 +199,12 @@ public class SpaceCameraDialog extends FloatingDialog{
         Table controls = new Table();
         controls.setTouchable(Touchable.childrenOnly);
 
-        controls.addButton("Orbit Rings: " + (camera.orbits ? "On" : "Off"), () -> {
+        controls.button("Orbit Rings: " + (camera.orbits ? "On" : "Off"), () -> {
             camera.orbits = !camera.orbits;
             buildUi();
         }).size(240f, 46f).padBottom(8f).row();
 
-        controls.addButton("PX1 Render: " + (camera.px1 ? "On" : "Off"), () -> {
+        controls.button("PX1 Render: " + (camera.px1 ? "On" : "Off"), () -> {
             camera.px1 = !camera.px1;
             buildUi();
         }).size(240f, 46f).padBottom(8f).row();
@@ -251,7 +251,7 @@ public class SpaceCameraDialog extends FloatingDialog{
 
         Table table = new Table();
         for(SolarSystemDefinition system : SpaceCamera.systems()){
-            table.addButton(system.name, () -> {
+            table.button(system.name, () -> {
                 selectSystem(system);
                 dialog.hide();
             }).size(300f, 48f).pad(3f).row();

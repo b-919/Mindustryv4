@@ -28,6 +28,7 @@ import io.anuke.mindustry.type.Recipe;
 import io.anuke.mindustry.ui.dialogs.FloatingDialog;
 import io.anuke.mindustry.world.Block;
 import io.anuke.mindustry.world.Tile;
+import io.anuke.ucore.scene.ui.layout.Scl;
 import io.anuke.ucore.core.*;
 import io.anuke.ucore.graphics.Draw;
 import io.anuke.ucore.graphics.Lines;
@@ -42,7 +43,7 @@ public class MobileInput extends InputHandler implements GestureListener{
     private static final float maxPanSpeed = 1.3f;
     private static Rectangle r1 = new Rectangle(), r2 = new Rectangle();
     /** Distance to edge of screen to start panning. */
-    private final float edgePan = io.anuke.ucore.scene.ui.layout.Unit.dp.scl(60f);
+    private final float edgePan = Scl.scl(60f);
 
     //gesture data
     private Vector2 vector = new Vector2();
@@ -216,7 +217,7 @@ public class MobileInput extends InputHandler implements GestureListener{
             dialog.content().left();
             dialog.content().add("$text." + type).growX().wrap();
             dialog.content().row();
-            dialog.content().addCheck("$text.showagain", false, checked -> {
+            dialog.content().check("$text.showagain", false, checked -> {
                 Settings.putBool(type, checked);
                 Settings.save();
             }).growX().left().get().left();
@@ -231,11 +232,11 @@ public class MobileInput extends InputHandler implements GestureListener{
 
     @Override
     public void buildUI(Table table){
-        table.addImage("blank").color(Palette.accent).height(3f).colspan(4).growX();
+        table.image("blank").color(Palette.accent).height(3f).colspan(4).growX();
         table.row();
         table.left().margin(0f).defaults().size(48f);
 
-        table.addImageButton("icon-break", "clear-toggle-partial", 16 * 2f, () -> {
+        table.imageButton("icon-break", "clear-toggle-partial", 16 * 2f, () -> {
             mode = mode == breaking ? recipe == null ? none : placing : breaking;
             lastRecipe = recipe;
             if(mode == breaking){
@@ -243,12 +244,12 @@ public class MobileInput extends InputHandler implements GestureListener{
             }
         }).update(l -> l.setChecked(mode == breaking));
 
-        table.addImageButton("icon-copy", "clear-partial", 16 * 2f, () -> {
+        table.imageButton("icon-copy", "clear-partial", 16 * 2f, () -> {
             mode = mode == copying ? (recipe == null ? none : placing) : copying;
         }).update(b -> b.setChecked(mode == copying));
 
         //rotate button
-        table.addImageButton("icon-arrow", "clear-partial", 16 * 2f, () -> {
+        table.imageButton("icon-arrow", "clear-partial", 16 * 2f, () -> {
             if(mode == PlaceMode.schematic && schematic != null){
                 schematic.rotate();
             }else{
@@ -259,7 +260,7 @@ public class MobileInput extends InputHandler implements GestureListener{
         .visible(() -> (recipe != null && recipe.result.rotate) || (mode == PlaceMode.schematic && schematic != null));
 
         //cancel button
-        table.addImageButton("icon-cancel", "clear-partial", 16 * 2f, () -> {
+        table.imageButton("icon-cancel", "clear-partial", 16 * 2f, () -> {
             player.clearBuilding();
             mode = none;
             recipe = null;
@@ -267,7 +268,7 @@ public class MobileInput extends InputHandler implements GestureListener{
         }).visible(() -> player.isBuilding() || recipe != null || mode == breaking || mode == PlaceMode.schematic);
 
         //confirm button
-        table.addImageButton("icon-check", "clear-partial", 16 * 2f, () -> {
+        table.imageButton("icon-check", "clear-partial", 16 * 2f, () -> {
             if(mode == PlaceMode.schematic && schematic != null){
                 schematics.place(schematic, tileX(0), tileY(0), player.getTeam());
                 mode = PlaceMode.none;

@@ -14,6 +14,7 @@ import io.anuke.mindustry.game.EventType.ResizeEvent;
 import io.anuke.mindustry.graphics.Palette;
 import io.anuke.mindustry.input.InputHandler;
 import io.anuke.mindustry.ui.dialogs.*;
+import io.anuke.ucore.scene.ui.layout.Scl;
 import io.anuke.ucore.core.Core;
 import io.anuke.mindustry.ui.fragments.*;
 import io.anuke.ucore.core.*;
@@ -28,7 +29,6 @@ import io.anuke.ucore.scene.ui.TextField;
 import io.anuke.ucore.scene.ui.TextField.TextFieldFilter;
 import io.anuke.ucore.scene.ui.TooltipManager;
 import io.anuke.ucore.scene.ui.layout.Table;
-import io.anuke.ucore.scene.ui.layout.Unit;
 import io.anuke.ucore.util.Strings;
 
 import static io.anuke.mindustry.Vars.*;
@@ -112,7 +112,7 @@ public class UI extends SceneModule{
     void generateFonts(){
         generator = new FreeTypeFontGenerator(Gdx.files.internal("fonts/pixel.ttf"));
         FreeTypeFontParameter param = new FreeTypeFontParameter();
-        param.size = (int)(14*2 * Math.max(Unit.dp.scl(1f), 0.5f));
+        param.size = (int)(14*2 * Math.max(Scl.scl(1f), 0.5f));
         param.shadowColor = Color.DARK_GRAY;
         param.shadowOffsetY = 2;
         param.incremental = true;
@@ -156,7 +156,7 @@ public class UI extends SceneModule{
             if(input.isCursorVisible()){
                 Draw.color();
 
-                float scl = Unit.dp.scl(3f);
+                float scl = Scl.scl(3f);
 
                 Draw.rect("controller-cursor", input.getMouseX(), Gdx.graphics.getHeight() - input.getMouseY(), 16 * scl, 16 * scl);
             }
@@ -254,16 +254,16 @@ public class UI extends SceneModule{
     public void showTextInput(String title, String text, String def, TextFieldFilter filter, Consumer<String> confirmed){
         new Dialog(title, "dialog"){{
             content().margin(30).add(text).padRight(6f);
-            TextField field = content().addField(def, t -> {
+            TextField field = content().field(def, t -> {
             }).size(170f, 50f).get();
             field.setTextFieldFilter((f, c) -> field.getText().length() < 12 && filter.acceptChar(f, c));
             Platform.instance.addDialog(field);
             buttons().defaults().size(120, 54).pad(4);
-            buttons().addButton("$text.ok", () -> {
+            buttons().button("$text.ok", () -> {
                 confirmed.accept(field.getText());
                 hide();
             }).disabled(b -> field.getText().isEmpty());
-            buttons().addButton("$text.cancel", this::hide);
+            buttons().button("$text.cancel", this::hide);
         }}.show();
     }
 
@@ -283,7 +283,7 @@ public class UI extends SceneModule{
         new Dialog("", "dialog"){{
             getCell(content()).growX();
             content().margin(15).add(info).width(400f).wrap().get().setAlignment(Align.center, Align.center);
-            buttons().addButton("$text.ok", this::hide).size(90, 50).pad(4);
+            buttons().button("$text.ok", this::hide).size(90, 50).pad(4);
         }}.show();
     }
 
@@ -291,7 +291,7 @@ public class UI extends SceneModule{
         new Dialog("", "dialog"){{
             getCell(content()).growX();
             content().margin(15).add(info).width(400f).wrap().get().setAlignment(Align.center, Align.center);
-            buttons().addButton("$text.ok", () -> {
+            buttons().button("$text.ok", () -> {
                 clicked.run();
                 hide();
             }).size(90, 50).pad(4);
@@ -301,14 +301,14 @@ public class UI extends SceneModule{
     public void showError(String text){
         new Dialog("$text.error.title", "dialog"){{
             content().margin(15).add(text).width(400f).wrap().get().setAlignment(Align.center, Align.center);
-            buttons().addButton("$text.ok", this::hide).size(90, 50).pad(4);
+            buttons().button("$text.ok", this::hide).size(90, 50).pad(4);
         }}.show();
     }
 
     public void showText(String title, String text){
         new Dialog(title, "dialog"){{
             content().margin(15).add(text).width(400f).wrap().get().setAlignment(Align.center, Align.center);
-            buttons().addButton("$text.ok", this::hide).size(90, 50).pad(4);
+            buttons().button("$text.ok", this::hide).size(90, 50).pad(4);
         }}.show();
     }
 
@@ -317,8 +317,8 @@ public class UI extends SceneModule{
         dialog.content().add(text).width(400f).wrap().pad(4f).get().setAlignment(Align.center, Align.center);
         dialog.buttons().defaults().size(200f, 54f).pad(2f);
         dialog.setFillParent(false);
-        dialog.buttons().addButton("$text.cancel", dialog::hide);
-        dialog.buttons().addButton("$text.ok", () -> {
+        dialog.buttons().button("$text.cancel", dialog::hide);
+        dialog.buttons().button("$text.ok", () -> {
             dialog.hide();
             confirmed.run();
         });

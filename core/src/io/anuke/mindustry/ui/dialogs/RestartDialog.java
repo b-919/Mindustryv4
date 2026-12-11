@@ -29,7 +29,7 @@ public class RestartDialog extends FloatingDialog{
 
         if(state.mode.isPvp){
             content().add(Bundles.format("text.gameover.pvp",winner.localized())).pad(6);
-            buttons().addButton("$text.menu", () -> {
+            buttons().button("$text.menu", () -> {
                 hide();
                 state.set(State.menu);
                 logic.reset();
@@ -41,14 +41,14 @@ public class RestartDialog extends FloatingDialog{
             }
             content().add(Bundles.format("text.wave.lasted", state.wave)).pad(12);
 
-            buttons().addButton("$text.menu", () -> {
+            buttons().button("$text.menu", () -> {
                 hide();
                 state.set(State.menu);
                 logic.reset();
             }).size(130f, 60f);
         }else{
             content().add("$text.sector.gameover");
-            buttons().addButton("$text.menu", () -> {
+            buttons().button("$text.menu", () -> {
                 if(world.getSector() != null){
                     world.sectors.abandonSector(world.getSector(), false);
                 }
@@ -57,7 +57,7 @@ public class RestartDialog extends FloatingDialog{
                 logic.reset();
             }).size(130f, 60f);
 
-            buttons().addButton("$text.sector.retry", () -> {
+            buttons().button("$text.sector.retry", () -> {
                 Sector sector = world.getSector();
                 ui.loadLogic(() -> world.sectors.playSector(sector));
                 hide();

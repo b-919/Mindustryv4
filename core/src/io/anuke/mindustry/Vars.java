@@ -19,12 +19,12 @@ import io.anuke.mindustry.gen.Serialization;
 import io.anuke.mindustry.maps.SectorSim;
 import io.anuke.mindustry.net.Net;
 import io.anuke.mindustry.world.blocks.defense.ForceProjector.ShieldEntity;
+import io.anuke.ucore.scene.ui.layout.Scl;
 import io.anuke.ucore.core.Settings;
 import io.anuke.ucore.entities.Entities;
 import io.anuke.ucore.entities.EntityGroup;
 import io.anuke.ucore.entities.impl.EffectEntity;
 import io.anuke.ucore.entities.trait.DrawTrait;
-import io.anuke.ucore.scene.ui.layout.Unit;
 import io.anuke.ucore.util.Translator;
 
 import java.util.Arrays;
@@ -192,7 +192,7 @@ public class Vars{
         customMapDirectory = dataDirectory.child("maps/");
         schematicDirectory = dataDirectory.child("schematics/");
         saveDirectory = dataDirectory.child("saves/");
-        baseCameraScale = Unit.dp.scl(4f);
+        baseCameraScale = Scl.scl(4f);
 
         schematics = new Schematics();
     }

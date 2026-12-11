@@ -32,7 +32,7 @@ public class SchematicsDialog extends FloatingDialog {
 
     private void addBackButton(FloatingDialog dialog) {
         float w = Math.min(230f, Math.max(120f, Gdx.graphics.getWidth() * 0.35f));
-        dialog.buttons().addImageTextButton("$text.back", "icon-arrow-left", 30f, dialog::hide).size(w, 64f);
+        dialog.buttons().imageTextButton("$text.back", "icon-arrow-left", 30f, dialog::hide).size(w, 64f);
         dialog.keyDown(key -> {
             if (key == Keys.ESCAPE || key == Keys.BACK) {
                 Gdx.app.postRunnable(dialog::hide);
@@ -88,8 +88,8 @@ public class SchematicsDialog extends FloatingDialog {
         card.add(name).growX().left().padTop(4).row();
 
         Table actions = new Table();
-        actions.addImageButton("icon-info", "clear", 24, () -> info(s)).size(32, 28).pad(2);
-        actions.addImageButton("icon-trash", "clear", 24, () -> delete(s)).size(32, 28).pad(2);
+        actions.imageButton("icon-info", "clear", 24, () -> info(s)).size(32, 28).pad(2);
+        actions.imageButton("icon-trash", "clear", 24, () -> delete(s)).size(32, 28).pad(2);
         card.add(actions).row();
 
         return card;
@@ -150,7 +150,7 @@ public class SchematicsDialog extends FloatingDialog {
             int count = 0;
             for (ItemStack stack : reqs) {
                 row.table(chip -> {
-                    chip.addImage(stack.item.region).size(8 * 2);
+                    chip.image(stack.item.region).size(8 * 2);
                     chip.add(stack.item.localizedName()).color(Color.LIGHT_GRAY).padLeft(2);
                     chip.add(stack.amount + "").padLeft(5);
                 }).pad(3);

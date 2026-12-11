@@ -40,9 +40,9 @@ public abstract class Consume{
         int scale = mobile ? 4 : 3;
 
         table.table(out -> {
-            out.addImage(getIcon()).size(10 * scale).color(Color.DARK_GRAY).padRight(-10 * scale).padBottom(-scale * 2);
-            out.addImage(getIcon()).size(10 * scale).color(Palette.accent);
-            out.addImage("icon-missing").size(10 * scale).color(Palette.remove).padLeft(-10 * scale);
+            out.image(getIcon()).size(10 * scale).color(Color.DARK_GRAY).padRight(-10 * scale).padBottom(-scale * 2);
+            out.image(getIcon()).size(10 * scale).color(Palette.accent);
+            out.image("icon-missing").size(10 * scale).color(Palette.remove).padLeft(-10 * scale);
         }).size(10 * scale).get().addListener(new Tooltip<>(t));
     }
 

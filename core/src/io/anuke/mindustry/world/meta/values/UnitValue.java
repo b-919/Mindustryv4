@@ -42,7 +42,7 @@ public class UnitValue implements StatValue{
 
             table.table(recipe -> {
                 recipe.left();
-                recipe.addImage(unit.getContentIcon()).size(8 * 4);
+                recipe.image(unit.getContentIcon()).size(8 * 4);
                 recipe.add("[accent]" + unit.localizedName()).padLeft(4);
                 recipe.add("[LIGHT_GRAY]->[]").padLeft(8);
 

@@ -23,7 +23,7 @@ public class FloatingDialog extends Dialog{
         setFillParent(true);
         title().setAlignment(Align.center);
         getTitleTable().row();
-        getTitleTable().addImage("white", Palette.accent)
+        getTitleTable().image("white", Palette.accent)
                 .growX().height(3f).pad(4f);
 
         hidden(() -> {
@@ -64,7 +64,7 @@ public class FloatingDialog extends Dialog{
 
     @Override
     public void addCloseButton(){
-        buttons().addImageTextButton("$text.back", "icon-arrow-left", 30f, this::hide).size(230f, 64f);
+        buttons().imageTextButton("$text.back", "icon-arrow-left", 30f, this::hide).size(230f, 64f);
 
         keyDown(key -> {
             if(key == Keys.ESCAPE || key == Keys.BACK) {

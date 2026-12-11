@@ -61,14 +61,14 @@ public class SectorGenerateDialog extends FloatingDialog{
         this.editor = editor;
         addCloseButton();
 
-        buttons().addImageTextButton("$text.editor.generate", "icon-redo", 30f, () -> {
+        buttons().imageTextButton("$text.editor.generate", "icon-redo", 30f, () -> {
             ui.loadGraphics(() -> {
                 generate();
                 hide();
             });
         }).size(200f, 60f);
 
-        buttons().addImageTextButton("$text.filter.forceupdate", "icon-refresh", 30f, this::updatePreview).size(200f, 60f);
+        buttons().imageTextButton("$text.filter.forceupdate", "icon-refresh", 30f, this::updatePreview).size(200f, 60f);
 
         shown(this::setup);
         hidden(this::cleanup);
@@ -122,11 +122,11 @@ public class SectorGenerateDialog extends FloatingDialog{
             addSlider(controlsContent, "$text.filter.option.ore-density", 0.1f, 1f, v -> oreDensity = v, () -> oreDensity);
             controlsContent.row();
 
-            controlsContent.addCheck("$text.filter.option.generate-trees", b -> generateTrees = b).checked(generateTrees).left().padTop(8);
+            controlsContent.check("$text.filter.option.generate-trees", b -> generateTrees = b).checked(generateTrees).left().padTop(8);
             controlsContent.row();
-            controlsContent.addCheck("$text.filter.option.generate-ores", b -> generateOres = b).checked(generateOres).left();
+            controlsContent.check("$text.filter.option.generate-ores", b -> generateOres = b).checked(generateOres).left();
             controlsContent.row();
-            controlsContent.addCheck("$text.filter.option.generate-cliffs", b -> generateCliffs = b).checked(generateCliffs).left();
+            controlsContent.check("$text.filter.option.generate-cliffs", b -> generateCliffs = b).checked(generateCliffs).left();
             controlsContent.row();
             controlsContent.row();
 
@@ -138,7 +138,7 @@ public class SectorGenerateDialog extends FloatingDialog{
             ButtonGroup<TextButton> group = new ButtonGroup<>();
             int i = 0;
             for(String tree : TechTree.all()){
-                techs.addButton(TechTree.localizedName(tree), "toggle", () -> oreTech = tree).update(b -> {
+                techs.button(TechTree.localizedName(tree), "toggle", () -> oreTech = tree).update(b -> {
                     b.setChecked(oreTech.equals(tree));
                 }).group(group).size(120f, 36f);
                 if(i++ % 2 == 1) techs.row();

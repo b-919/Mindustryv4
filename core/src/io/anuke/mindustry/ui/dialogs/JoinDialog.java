@@ -42,12 +42,12 @@ public class JoinDialog extends FloatingDialog{
         addCloseButton();
 
         buttons().add().growX();
-        buttons().addButton("?", () -> ui.showInfo("$text.join.info")).size(60f, 64f);
+        buttons().button("?", () -> ui.showInfo("$text.join.info")).size(60f, 64f);
 
         add = new FloatingDialog("$text.joingame.title");
         add.content().add("$text.joingame.ip").padRight(5f).left();
 
-        TextField field = add.content().addField(Settings.getString("ip"), text -> {
+        TextField field = add.content().field(Settings.getString("ip"), text -> {
             Settings.putString("ip", text);
             Settings.save();
         }).size(320f, 54f).get();
@@ -56,8 +56,8 @@ public class JoinDialog extends FloatingDialog{
 
         add.content().row();
         add.buttons().defaults().size(140f, 60f).pad(4f);
-        add.buttons().addButton("$text.cancel", add::hide);
-        add.buttons().addButton("$text.ok", () -> {
+        add.buttons().button("$text.cancel", add::hide);
+        add.buttons().button("$text.ok", () -> {
             if(renaming == null){
                 Server server = new Server();
                 server.setIP(Settings.getString("ip"));
@@ -96,7 +96,7 @@ public class JoinDialog extends FloatingDialog{
             //why are java lambdas this bad
             TextButton[] buttons = {null};
 
-            TextButton button = buttons[0] = remote.addButton("[accent]" + server.displayIP(), "clear", () -> {
+            TextButton button = buttons[0] = remote.button("[accent]" + server.displayIP(), "clear", () -> {
                 if(!buttons[0].childrenPressed()){
                     connect(server.ip, server.port);
                 }
@@ -110,16 +110,16 @@ public class JoinDialog extends FloatingDialog{
 
             inner.add(button.getLabel()).growX();
 
-            inner.addImageButton("icon-loading", "empty", 16 * 2, () -> {
+            inner.imageButton("icon-loading", "empty", 16 * 2, () -> {
                 refreshServer(server);
             }).margin(3f).padTop(6f).top().right();
 
-            inner.addImageButton("icon-pencil", "empty", 16 * 2, () -> {
+            inner.imageButton("icon-pencil", "empty", 16 * 2, () -> {
                 renaming = server;
                 add.show();
             }).margin(3f).padTop(6f).top().right();
 
-            inner.addImageButton("icon-trash-16", "empty", 16 * 2, () -> {
+            inner.imageButton("icon-trash-16", "empty", 16 * 2, () -> {
                 ui.showConfirm("$text.confirm", "$text.server.delete", () -> {
                     servers.removeValue(server, true);
                     saveServers();
@@ -204,13 +204,13 @@ public class JoinDialog extends FloatingDialog{
         content().clear();
         content().table(t -> {
             t.add("$text.name").padRight(10);
-            t.addField(Settings.getString("name"), text -> {
+            t.field(Settings.getString("name"), text -> {
                 player.name = text;
                 Settings.put("name", text);
                 Settings.save();
             }).grow().pad(8).get().setMaxLength(maxNameLength);
 
-            ImageButton button = t.addImageButton("white", "clear-full", 40, () -> {
+            ImageButton button = t.imageButton("white", "clear-full", 40, () -> {
                 new ColorPickDialog().show(color -> {
                     player.color.set(color);
                     Settings.putInt("color-0", Color.rgba8888(color));
@@ -218,12 +218,12 @@ public class JoinDialog extends FloatingDialog{
                 });
             }).size(54f).get();
             button.update(() -> button.getStyle().imageUpColor = player.color);
-            t.addButton("$text.claj", ui.clajJoin::show).size(90f, 54f).padLeft(6f);
+            t.button("$text.claj", ui.clajJoin::show).size(90f, 54f).padLeft(6f);
         }).width(w).height(70f).pad(4);
         content().row();
         content().add(pane).width(w + 38).pad(0);
         content().row();
-        content().addCenteredImageTextButton("$text.server.add", "icon-add", 14 * 3, () -> {
+        content().buttonCenter("$text.server.add", "icon-add", 14 * 3, () -> {
             renaming = null;
             add.show();
         }).marginLeft(6).width(w).height(80f).update(button -> {
@@ -259,7 +259,7 @@ public class JoinDialog extends FloatingDialog{
             local.background("button");
             local.add("$text.hosts.none").pad(10f);
             local.add().growX();
-            local.addImageButton("icon-loading", 16 * 2f, this::refreshLocal).pad(-12f).padLeft(0).size(70f);
+            local.imageButton("icon-loading", 16 * 2f, this::refreshLocal).pad(-12f).padLeft(0).size(70f);
         }else{
             local.background((Drawable) null);
         }
@@ -274,7 +274,7 @@ public class JoinDialog extends FloatingDialog{
 
         local.row();
 
-        TextButton button = local.addButton("[accent]" + host.name, "clear", () -> connect(host.address, port))
+        TextButton button = local.button("[accent]" + host.name, "clear", () -> connect(host.address, port))
         .width(w).height(80f).pad(4f).get();
         button.left();
         button.row();

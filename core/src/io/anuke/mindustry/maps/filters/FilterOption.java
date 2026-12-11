@@ -124,7 +124,7 @@ public abstract class FilterOption{
         @Override
         public void build(Table table){
             table.defaults().left();
-            table.addCheck("$text.filter.option." + name, b -> {
+            table.check("$text.filter.option." + name, b -> {
                 setter.accept(b);
                 changed.run();
             }).checked(getter.get());
@@ -154,7 +154,7 @@ public abstract class FilterOption{
             ButtonGroup<TextButton> group = new ButtonGroup<>();
             int i = 0;
             for(String tree : TechTree.all()){
-                techs.addButton(TechTree.localizedName(tree), "toggle", () -> {
+                techs.button(TechTree.localizedName(tree), "toggle", () -> {
                     setter.accept(tree);
                     changed.run();
                 }).update(b -> b.setChecked(current(getter).equals(tree))).group(group).size(100f, 34f);
@@ -177,7 +177,7 @@ public abstract class FilterOption{
             blockTable.defaults().left();
             blockTable.top();
 
-            blockTable.addButton("[LIGHT_GRAY]None[]", () -> {
+            blockTable.button("[LIGHT_GRAY]None[]", () -> {
                 consumer.accept(Blocks.air);
                 if(onSelected != null) onSelected.accept(Blocks.air);
                 hide();

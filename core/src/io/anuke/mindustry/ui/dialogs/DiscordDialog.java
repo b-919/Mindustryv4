@@ -23,14 +23,14 @@ public class DiscordDialog extends Dialog{
             t.background("button").margin(0);
 
             t.table(img -> {
-                img.addImage("white").height(h - 5).width(40f).color(color);
+                img.image("white").height(h - 5).width(40f).color(color);
                 img.row();
-                img.addImage("white").height(5).width(40f).color(color.cpy().mul(0.8f, 0.8f, 0.8f, 1f));
+                img.image("white").height(5).width(40f).color(color.cpy().mul(0.8f, 0.8f, 0.8f, 1f));
             }).expandY();
 
             t.table(i -> {
                 i.background("button");
-                i.addImage("icon-discord").size(14 * 3);
+                i.image("icon-discord").size(14 * 3);
             }).size(h).left();
 
             t.add("$text.discord").color(Palette.accent).growX().padLeft(10f);
@@ -38,11 +38,11 @@ public class DiscordDialog extends Dialog{
 
         buttons().defaults().size(170f, 50);
 
-        buttons().addButton("$text.back", this::hide);
-        buttons().addButton("$text.copylink", () -> {
+        buttons().button("$text.back", this::hide);
+        buttons().button("$text.copylink", () -> {
             Gdx.app.getClipboard().setContents(discordURL);
         });
-        buttons().addButton("$text.openlink", () -> {
+        buttons().button("$text.openlink", () -> {
             if(!Gdx.net.openURI(discordURL)){
                 ui.showError("$text.linkfail");
                 Gdx.app.getClipboard().setContents(discordURL);

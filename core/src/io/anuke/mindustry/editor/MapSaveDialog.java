@@ -40,7 +40,7 @@ public class MapSaveDialog extends FloatingDialog{
         });
 
         buttons().defaults().size(200f, 50f).pad(2f);
-        buttons().addButton("$text.cancel", this::hide);
+        buttons().button("$text.cancel", this::hide);
 
         TextButton button = new TextButton("$text.save");
         button.clicked(() -> {

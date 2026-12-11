@@ -66,7 +66,7 @@ public class BackgroundCustomizationDialog extends FloatingDialog{
             root.add(tabs).padTop(30f).row();
 
             if(section == sectionShader){
-                root.addButton("$text.background.reset", this::resetShaderValues)
+                root.button("$text.background.reset", this::resetShaderValues)
                     .width(300f).height(44f).padTop(4f).row();
             }
 
@@ -83,7 +83,7 @@ public class BackgroundCustomizationDialog extends FloatingDialog{
     }
 
     private void addSectionButton(Table table, String title, int target){
-        TextButton button = table.addButton(title, "toggle", () -> {
+        TextButton button = table.button(title, "toggle", () -> {
             section = section == target ? sectionNone : target;
             buildUi();
         }).get();
@@ -95,7 +95,7 @@ public class BackgroundCustomizationDialog extends FloatingDialog{
         Table list = new Table();
         list.defaults().width(optionsWidth()).height(48f).pad(3f);
 
-        list.addButton(shaderTitle(Bundles.get("text.background.default", "Default Shader"),
+        list.button(shaderTitle(Bundles.get("text.background.default", "Default Shader"),
             !background.isSpace() && background.isDefaultShader()), () -> {
             background.setShader(MenuBackground.shaderDefault);
             Shaders.menu.loadConfig();
@@ -106,7 +106,7 @@ public class BackgroundCustomizationDialog extends FloatingDialog{
         for(int i = 0; i < shaders.size; i++){
             FileHandle file = shaders.get(i);
             String name = file.name();
-            list.addButton(shaderTitle(name, !background.isSpace() && name.equals(background.shaderName())), () -> {
+            list.button(shaderTitle(name, !background.isSpace() && name.equals(background.shaderName())), () -> {
                 background.setShader(name);
                 buildUi();
             }).row();
@@ -118,8 +118,8 @@ public class BackgroundCustomizationDialog extends FloatingDialog{
 
         if(!ios){
             Table importRow = new Table();
-            importRow.addButton("$text.background.import", this::importShader).size(260f, 48f).padRight(4f);
-            importRow.addButton("?", () -> {
+            importRow.button("$text.background.import", this::importShader).size(260f, 48f).padRight(4f);
+            importRow.button("?", () -> {
                 if(!Gdx.net.openURI(shaderGuideUrl)){
                     ui.showError("$text.linkfail");
                     Gdx.app.getClipboard().setContents(shaderGuideUrl);
@@ -130,7 +130,7 @@ public class BackgroundCustomizationDialog extends FloatingDialog{
         }
 
         if(!background.isDefaultShader()){
-            list.addButton("$text.background.remove", () -> {
+            list.button("$text.background.remove", () -> {
                 background.removeShader(background.shaderName());
                 buildUi();
             }).width(260f).row();
@@ -190,21 +190,21 @@ public class BackgroundCustomizationDialog extends FloatingDialog{
         Table table = new Table();
         table.defaults().width(optionsWidth()).height(48f).pad(3f);
 
-        table.addButton(background.isSpace()
+        table.button(background.isSpace()
             ? Bundles.get("text.background.space.active", "Space Render (Active)")
             : Bundles.get("text.background.space.use", "Use Space Render"), () -> {
             background.setSpace();
             buildUi();
         }).row();
 
-        table.addButton("$text.background.space.configure", this::showSpaceEditor).width(320f).row();
+        table.button("$text.background.space.configure", this::showSpaceEditor).width(320f).row();
 
         root.add(table).row();
     }
 
     private void addSimulationOptions(Table root){
         Table table = new Table();
-        table.addButton("$text.background.simulation.use", () -> ui.showInfo(Bundles.get(
+        table.button("$text.background.simulation.use", () -> ui.showInfo(Bundles.get(
             "text.background.simulation.wip", "Simulation backgrounds are a work in progress.")))
             .width(320f).height(48f);
 
@@ -240,7 +240,7 @@ public class BackgroundCustomizationDialog extends FloatingDialog{
 
         table.add(title).width(optionsWidth() * 0.28f);
         table.add(swatch).size(42f, 28f).padRight(8f);
-        table.addButton("$text.background.change", () -> new ColorPickerDialog().show(color, selected -> {
+        table.button("$text.background.change", () -> new ColorPickerDialog().show(color, selected -> {
             Settings.putString(key, selected.toString().substring(0, 6));
             Settings.save();
             Shaders.menu.loadConfig();

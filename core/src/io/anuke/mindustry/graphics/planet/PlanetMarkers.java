@@ -6,10 +6,10 @@ import io.anuke.mindustry.graphics.Palette;
 import io.anuke.mindustry.maps.Sector;
 import io.anuke.mindustry.maps.campaign.PlanetMap;
 import io.anuke.mindustry.maps.campaign.PlanetMap.Region;
+import io.anuke.ucore.scene.ui.layout.Scl;
 import io.anuke.ucore.graphics.Draw;
 import io.anuke.ucore.graphics.Fill;
 import io.anuke.ucore.graphics.Lines;
-import io.anuke.ucore.scene.ui.layout.Unit;
 import io.anuke.ucore.util.Mathf;
 
 /** Draws the 2D sector icons and completion lines on top of the composited planet image. */
@@ -31,7 +31,7 @@ public class PlanetMarkers{
         }
 
         float a = sectorAlpha;
-        float dpu = Unit.dp.scl(1f);
+        float dpu = Scl.scl(1f);
         float size = Mathf.clamp(34f * dpu / Math.max(0.7f, camera.cam.position.len() / 4.1f), 12f, 48f);
 
         for(int i = 0; i < regions; i++){

@@ -44,7 +44,7 @@ public class ClajDialog extends FloatingDialog{
             || savedAddress.startsWith("127.0.0.1")){
             savedAddress = ClajPublicRelays.defaultAddress();
         }
-        addressField = content().addField(savedAddress, text -> {
+        addressField = content().field(savedAddress, text -> {
             Settings.putString("claj-server", text);
             Settings.save();
         }).colspan(2).width(330f).get();
@@ -55,7 +55,7 @@ public class ClajDialog extends FloatingDialog{
         content().add("$text.claj.server.note").colspan(2).width(330f).wrap().left().padBottom(6f).row();
 
         content().add("$text.claj.password").left();
-        passwordField = content().addField("", new TextField.TextFieldFilter.DigitsOnlyFilter(), text -> {
+        passwordField = content().field("", new TextField.TextFieldFilter.DigitsOnlyFilter(), text -> {
         }).width(120f).get();
         passwordField.setMaxLength(4);
         passwordField.setMessageText("$text.claj.password.optional");
@@ -63,7 +63,7 @@ public class ClajDialog extends FloatingDialog{
         content().row();
 
         content().add("$text.claj.public-relays").colspan(2).left().row();
-        content().addButton("$text.claj.browse-relays", this::showRelays).colspan(2).width(330f).left().row();
+        content().button("$text.claj.browse-relays", this::showRelays).colspan(2).width(330f).left().row();
 
         status = new Label("");
         content().add(status).colspan(2).left().row();
@@ -80,10 +80,10 @@ public class ClajDialog extends FloatingDialog{
         });
 
         buttons().defaults().size(170f, 54f).pad(3f);
-        buttons().addButton("$text.claj.create", this::create).disabled(b -> creating || creatingRoom() || !Net.server() || hasRoom());
-        buttons().addButton("$text.claj.close-room", this::closeRoom).disabled(b -> !hasRoom());
+        buttons().button("$text.claj.create", this::create).disabled(b -> creating || creatingRoom() || !Net.server() || hasRoom());
+        buttons().button("$text.claj.close-room", this::closeRoom).disabled(b -> !hasRoom());
         buttons().row();
-        buttons().addButton("$text.copylink", this::copyLink).disabled(b -> link() == null).colspan(2).width(346f);
+        buttons().button("$text.copylink", this::copyLink).disabled(b -> link() == null).colspan(2).width(346f);
 
         shown(this::refresh);
     }
@@ -164,7 +164,7 @@ public class ClajDialog extends FloatingDialog{
         pane.setFadeScrollBars(false);
 
         for(ClajPublicRelays.Relay relay : ClajPublicRelays.SERVERS){
-            list.addButton(relay.name + "\n[lightgray]" + relay.address, "clear", () -> {
+            list.button(relay.name + "\n[lightgray]" + relay.address, "clear", () -> {
                 addressField.setText(relay.address);
                 dialog.hide();
             }).width(340f).pad(2f).row();
@@ -172,7 +172,7 @@ public class ClajDialog extends FloatingDialog{
 
         dialog.content().add(pane).width(360f).height(260f);
         dialog.buttons().defaults().size(160f, 54f).pad(4f);
-        dialog.buttons().addButton("$text.cancel", dialog::hide);
+        dialog.buttons().button("$text.cancel", dialog::hide);
         dialog.show();
     }
 
@@ -247,8 +247,8 @@ public class ClajDialog extends FloatingDialog{
         });
 
         dialog.buttons().defaults().size(160f, 54f).pad(4f);
-        dialog.buttons().addButton("$text.copylink", copyAction);
-        dialog.buttons().addButton("$text.ok", dialog::hide);
+        dialog.buttons().button("$text.copylink", copyAction);
+        dialog.buttons().button("$text.ok", dialog::hide);
         dialog.show();
     }
 

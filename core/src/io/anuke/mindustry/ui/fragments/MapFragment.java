@@ -152,7 +152,7 @@ public class MapFragment extends Fragment{
         parent.fill(table -> {
             table.visible(() -> visible);
             table.top().left();
-            table.addImageButton("icon-cancel", "clear", 40, this::toggle).size(64).pad(10);
+            table.imageButton("icon-cancel", "clear", 40, this::toggle).size(64).pad(10);
         });
     }
 

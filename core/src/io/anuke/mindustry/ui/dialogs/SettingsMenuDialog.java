@@ -83,7 +83,7 @@ public class SettingsMenuDialog extends SettingsDialog{
 
         Consumer<SettingsTable> s = table -> {
             table.row();
-            table.addImageTextButton("$text.back", "icon-arrow-left", 10 * 3, this::back).size(240f, 60f).colspan(2).padTop(15f);
+            table.imageTextButton("$text.back", "icon-arrow-left", 10 * 3, this::back).size(240f, 60f).colspan(2).padTop(15f);
         };
 
         game = new SettingsTable(s);
@@ -96,23 +96,23 @@ public class SettingsMenuDialog extends SettingsDialog{
         prefs.margin(14f);
 
         menu.defaults().size(300f, 60f).pad(3f);
-        menu.addButton("$text.settings.game", () -> visible(0));
+        menu.button("$text.settings.game", () -> visible(0));
         menu.row();
-        menu.addButton("$text.settings.graphics", () -> visible(1));
+        menu.button("$text.settings.graphics", () -> visible(1));
         menu.row();
-        menu.addButton("$text.settings.sound", () -> visible(2));
+        menu.button("$text.settings.sound", () -> visible(2));
         menu.row();
-        menu.addButton("$text.settings.developer", () -> visible(3));
+        menu.button("$text.settings.developer", () -> visible(3));
         if(!Vars.mobile){
             menu.row();
-            menu.addButton("$text.settings.controls", ui.controls::show);
+            menu.button("$text.settings.controls", ui.controls::show);
         }
         menu.row();
-        menu.addButton("$text.settings.language", ui.language::show);
+        menu.button("$text.settings.language", ui.language::show);
         menu.row();
-        menu.addButton("$text.settings.background", () -> new BackgroundCustomizationDialog().show());
+        menu.button("$text.settings.background", () -> new BackgroundCustomizationDialog().show());
         menu.row();
-        menu.addButton("$text.settings.data", this::showDataDialog);
+        menu.button("$text.settings.data", this::showDataDialog);
 
         prefs.clearChildren();
         prefs.add(menu);
@@ -200,7 +200,7 @@ public class SettingsMenuDialog extends SettingsDialog{
         game.pref(new Setting(){
             @Override
             public void add(SettingsTable table){
-                table.addButton("$text.settings.cleardata", SettingsMenuDialog.this::showDataDialog).size(220f, 60f).pad(6).left();
+                table.button("$text.settings.cleardata", SettingsMenuDialog.this::showDataDialog).size(220f, 60f).pad(6).left();
                 table.add();
                 table.row();
             }
@@ -267,7 +267,7 @@ public class SettingsMenuDialog extends SettingsDialog{
         dialog.content().defaults().size(300f, 60f).pad(3);
         dialog.addCloseButton();
 
-        dialog.content().addButton("$text.settings.clearsaves", () -> {
+        dialog.content().button("$text.settings.clearsaves", () -> {
             ui.showConfirm("$text.confirm", "$text.settings.clearsaves.confirm", () -> {
                 control.saves.deleteAll();
                 dialog.hide();
@@ -275,7 +275,7 @@ public class SettingsMenuDialog extends SettingsDialog{
         });
         dialog.content().row();
 
-        dialog.content().addButton("$text.settings.resetunlocks", () -> {
+        dialog.content().button("$text.settings.resetunlocks", () -> {
             ui.showConfirm("$text.confirm", "$text.settings.clear.confirm", () -> {
                 control.unlocks.reset();
                 dialog.hide();
@@ -283,7 +283,7 @@ public class SettingsMenuDialog extends SettingsDialog{
         });
         dialog.content().row();
 
-        dialog.content().addButton("$text.settings.resetcampaign", () -> {
+        dialog.content().button("$text.settings.resetcampaign", () -> {
             ui.showConfirm("$text.confirm", "$text.settings.resetcampaign.confirm", () -> {
                 resetCampaign();
                 dialog.hide();
@@ -291,7 +291,7 @@ public class SettingsMenuDialog extends SettingsDialog{
         });
         dialog.content().row();
 
-        dialog.content().addButton("$text.settings.exportdata", () -> {
+        dialog.content().button("$text.settings.exportdata", () -> {
             ui.showConfirm("$text.confirm", "$text.settings.exportdata.confirm", () ->
                 Platform.instance.showFileChooser("$text.settings.exportdata", "$text.settings.exportdata.confirm", file -> {
                     if(!file.extension().equals("zip")){
@@ -307,7 +307,7 @@ public class SettingsMenuDialog extends SettingsDialog{
         });
         dialog.content().row();
 
-        dialog.content().addButton("$text.settings.importdata", () -> {
+        dialog.content().button("$text.settings.importdata", () -> {
             ui.showConfirm("$text.confirm", "$text.settings.importdata.confirm", () ->
                 Platform.instance.showFileChooser("$text.settings.importdata", "$text.settings.importdata.confirm", file -> {
                     try{
@@ -320,7 +320,7 @@ public class SettingsMenuDialog extends SettingsDialog{
         });
         dialog.content().row();
 
-        dialog.content().addButton("$text.settings.clearall", () -> {
+        dialog.content().button("$text.settings.clearall", () -> {
             ui.showConfirm("$text.confirm", "$text.settings.clearall.confirm", () -> {
                 Map<String, Object> map = new HashMap<>();
                 for(String value : Settings.prefs().get().keySet()){
@@ -446,7 +446,7 @@ public class SettingsMenuDialog extends SettingsDialog{
 
     @Override
     public void addCloseButton(){
-        buttons().addImageTextButton("$text.menu", "icon-arrow-left", 30f, this::hide).size(230f, 64f);
+        buttons().imageTextButton("$text.menu", "icon-arrow-left", 30f, this::hide).size(230f, 64f);
 
         keyDown(key -> {
             if(key == Keys.ESCAPE || key == Keys.BACK)

@@ -36,7 +36,7 @@ public class CampaignDialog extends FloatingDialog {
         table.defaults().growX().height(64f).pad(4f);
 
         for(Campaign campaign : allCampaigns){
-            table.addButton(campaign.name, () -> selectCampaign(campaign));
+            table.button(campaign.name, () -> selectCampaign(campaign));
             table.row();
         }
 

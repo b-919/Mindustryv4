@@ -47,14 +47,14 @@ public class AboutDialog extends FloatingDialog{
             Table table = new Table("underline-2");
             table.margin(0);
             table.table(img -> {
-                img.addImage("white").height(h - 5).width(40f).color(link.color);
+                img.image("white").height(h - 5).width(40f).color(link.color);
                 img.row();
-                img.addImage("white").height(5).width(40f).color(link.color.cpy().mul(0.8f, 0.8f, 0.8f, 1f));
+                img.image("white").height(5).width(40f).color(link.color.cpy().mul(0.8f, 0.8f, 0.8f, 1f));
             }).expandY();
 
             table.table(i -> {
                 i.background("button-edge-3");
-                i.addImage("icon-" + link.name).size(14 * 3f);
+                i.image("icon-" + link.name).size(14 * 3f);
             }).size(h - 5, h);
 
             table.table(inset -> {
@@ -63,7 +63,7 @@ public class AboutDialog extends FloatingDialog{
                 inset.labelWrap(link.description).width(w - 100f).color(Color.LIGHT_GRAY).growX();
             }).padLeft(8);
 
-            table.addImageButton("icon-link", 14 * 3, () -> {
+            table.imageButton("icon-link", 14 * 3, () -> {
                 if(!Gdx.net.openURI(link.link)){
                     ui.showError("$text.linkfail");
                     Gdx.app.getClipboard().setContents(link.link);
@@ -79,10 +79,10 @@ public class AboutDialog extends FloatingDialog{
 
         addCloseButton();
 
-        buttons().addButton("$text.credits", this::showCredits).size(200f, 64f);
+        buttons().button("$text.credits", this::showCredits).size(200f, 64f);
 
         if(!ios && !OS.isMac){
-            buttons().addButton("$text.changelog.title", ui.changelog::show).size(200f, 64f);
+            buttons().button("$text.changelog.title", ui.changelog::show).size(200f, 64f);
         }
 
         if(UIUtils.portrait()){

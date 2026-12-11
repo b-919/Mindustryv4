@@ -12,6 +12,7 @@ import io.anuke.mindustry.Vars;
 import io.anuke.mindustry.core.GameState.State;
 import io.anuke.mindustry.gen.Call;
 import io.anuke.mindustry.net.Net;
+import io.anuke.ucore.scene.ui.layout.Scl;
 import io.anuke.ucore.core.Core;
 import io.anuke.ucore.core.Inputs;
 import io.anuke.ucore.core.Timers;
@@ -21,7 +22,6 @@ import io.anuke.ucore.scene.ui.Label;
 import io.anuke.ucore.scene.ui.Label.LabelStyle;
 import io.anuke.ucore.scene.ui.TextField;
 import io.anuke.ucore.scene.ui.layout.Table;
-import io.anuke.ucore.scene.ui.layout.Unit;
 import io.anuke.ucore.util.Mathf;
 
 import static io.anuke.mindustry.Vars.*;
@@ -37,10 +37,10 @@ public class ChatFragment extends Table{
     private Label fieldlabel = new Label(">");
     private BitmapFont font;
     private GlyphLayout layout = new GlyphLayout();
-    private float offsetx = Unit.dp.scl(4), offsety = Unit.dp.scl(4), fontoffsetx = Unit.dp.scl(2), chatspace = Unit.dp.scl(50);
-    private float textWidth = Unit.dp.scl(600);
+    private float offsetx = Scl.scl(4), offsety = Scl.scl(4), fontoffsetx = Scl.scl(2), chatspace = Scl.scl(50);
+    private float textWidth = Scl.scl(600);
     private Color shadowColor = new Color(0, 0, 0, 0.4f);
-    private float textspacing = Unit.dp.scl(10);
+    private float textspacing = Scl.scl(10);
     private Array<String> history = new Array<>();
     private int historyPos = 0;
     private int scrollPos = 0;
@@ -121,14 +121,14 @@ public class ChatFragment extends Table{
                 dialog.setFillParent(true);
                 dialog.content().top();
                 dialog.content().defaults().height(65f);
-                TextField to = dialog.content().addField(chatfield.getText() == null ? "" : chatfield.getText(), t-> {}).pad(15).width(250f).get();
+                TextField to = dialog.content().field(chatfield.getText() == null ? "" : chatfield.getText(), t-> {}).pad(15).width(250f).get();
                 to.setMaxLength(maxTextLength);
                 to.keyDown(Keys.ENTER, () -> {
                     if(dialog.content().find("okb") != null){
                         dialog.content().find("okb").fireClick();
                     }
                 });
-                dialog.content().addButton("$text.ok", () -> {
+                dialog.content().button("$text.ok", () -> {
                     if(to == null || chatfield == null) return;
                     chatfield.clearText();
                     chatfield.appendText(to.getText() == null ? "" : to.getText());
@@ -191,7 +191,7 @@ public class ChatFragment extends Table{
                 batch.setColor(0, 0, 0, shadowColor.a * (fadetime - i));
             }
 
-            batch.draw(skin.getRegion("white"), offsetx, theight - layout.height - 2, textWidth + Unit.dp.scl(4f), layout.height + textspacing);
+            batch.draw(skin.getRegion("white"), offsetx, theight - layout.height - 2, textWidth + Scl.scl(4f), layout.height + textspacing);
             batch.setColor(shadowColor);
 
             font.getCache().draw(batch);

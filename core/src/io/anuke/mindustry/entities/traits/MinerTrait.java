@@ -1,6 +1,5 @@
 package io.anuke.mindustry.entities.traits;
 
-
 import com.badlogic.gdx.graphics.Color;
 import io.anuke.mindustry.content.blocks.Blocks;
 import io.anuke.mindustry.content.fx.BlockFx;

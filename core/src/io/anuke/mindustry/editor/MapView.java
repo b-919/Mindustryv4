@@ -13,6 +13,7 @@ import com.badlogic.gdx.utils.Array;
 import io.anuke.mindustry.editor.DrawOperation.TileOperation;
 import io.anuke.mindustry.graphics.Palette;
 import io.anuke.mindustry.ui.GridImage;
+import io.anuke.ucore.scene.ui.layout.Scl;
 import io.anuke.ucore.core.Core;
 import io.anuke.ucore.core.Graphics;
 import io.anuke.ucore.core.Inputs;
@@ -23,7 +24,6 @@ import io.anuke.ucore.scene.event.InputEvent;
 import io.anuke.ucore.scene.event.InputListener;
 import io.anuke.ucore.scene.event.Touchable;
 import io.anuke.ucore.scene.ui.TextField;
-import io.anuke.ucore.scene.ui.layout.Unit;
 import io.anuke.ucore.util.Geometry;
 import io.anuke.ucore.util.Mathf;
 import io.anuke.ucore.util.Tmp;
@@ -302,7 +302,7 @@ public class MapView extends Element implements GestureListener{
         float scaling = zoom * Math.min(width, height) / editor.getMap().width();
 
         Draw.color(Palette.accent);
-        Lines.stroke(Unit.dp.scl(1f * zoom));
+        Lines.stroke(Scl.scl(1f * zoom));
 
         if(!editor.getDrawBlock().isMultiblock() || tool == EditorTool.eraser){
             if(tool == EditorTool.line && drawing){
@@ -334,7 +334,7 @@ public class MapView extends Element implements GestureListener{
         Graphics.endClip();
 
         Draw.color(Palette.accent);
-        Lines.stroke(Unit.dp.scl(3f));
+        Lines.stroke(Scl.scl(3f));
         Lines.rect(x, y, width, height);
         Draw.reset();
     }
@@ -383,7 +383,7 @@ public class MapView extends Element implements GestureListener{
     public boolean zoom(float initialDistance, float distance){
         if(!active()) return false;
         float nzoom = distance - initialDistance;
-        zoom += nzoom / 10000f / Unit.dp.scl(1f) * zoom;
+        zoom += nzoom / 10000f / Scl.scl(1f) * zoom;
         clampZoom();
         return false;
     }

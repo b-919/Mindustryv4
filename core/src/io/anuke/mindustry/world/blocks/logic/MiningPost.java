@@ -108,7 +108,7 @@ public class MiningPost extends Block {
             int i = 0;
             if (ItemOptions != null) {
                 for (Item item : ItemOptions) {
-                    ImageButton button = t.addImageButton("white", "clear-toggle", 24, () -> {
+                    ImageButton button = t.imageButton("white", "clear-toggle", 24, () -> {
                         Call.setMiningPostItem(null, tile, item);
                     }).size(38).group(group).get();
                     button.getStyle().imageUp = new TextureRegionDrawable(item.getContentIcon());
@@ -119,7 +119,7 @@ public class MiningPost extends Block {
             }
 
             // null option
-            ImageButton naButton = t.addImageButton("icon-cancel", "clear-toggle", 24, () -> {
+            ImageButton naButton = t.imageButton("icon-cancel", "clear-toggle", 24, () -> {
                 Call.setMiningPostItem(null, tile, null);
             }).size(38).group(group).get();
             naButton.setChecked(entity.selectedItem == null);

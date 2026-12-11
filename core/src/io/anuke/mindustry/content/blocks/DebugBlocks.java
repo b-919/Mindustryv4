@@ -151,7 +151,7 @@ public class DebugBlocks extends BlockList implements ContentList{
                     if(!control.unlocks.isUnlocked(items.get(i))) continue;
 
                     final int f = i;
-                    ImageButton button = cont.addImageButton("liquid-icon-" + items.get(i).name, "clear-toggle", 24,
+                    ImageButton button = cont.imageButton("liquid-icon-" + items.get(i).name, "clear-toggle", 24,
                             () -> Call.setLiquidSourceLiquid(null, tile, items.get(f))).size(38).group(group).get();
                     button.setChecked(entity.source.id == f);
 

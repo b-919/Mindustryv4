@@ -61,7 +61,7 @@ public class LogicImporter extends LogicBlock {
 
             int i = 0;
             for (Item item : availableItems) {
-                ImageButton button = t.addImageButton("white", "clear-toggle", 24, () -> {
+                ImageButton button = t.imageButton("white", "clear-toggle", 24, () -> {
                     setImporterItem(null, tile, item);
                 }).size(38).group(group).get();
                 button.getStyle().imageUp = new TextureRegionDrawable(item.getContentIcon());
@@ -69,7 +69,7 @@ public class LogicImporter extends LogicBlock {
                 if (++i % 4 == 0) t.row();
             }
             //null
-            ImageButton naButton = t.addImageButton("icon-cancel", "clear-toggle", 24, () -> {
+            ImageButton naButton = t.imageButton("icon-cancel", "clear-toggle", 24, () -> {
                 setImporterItem(null, tile, null);
             }).size(38).group(group).get();
             naButton.setChecked(entity.selectedItem == null);

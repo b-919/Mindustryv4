@@ -46,8 +46,8 @@ public class ColorPickerDialog extends Dialog{
         super("$text.pickcolor", "dialog");
 
         buttons().defaults().size(130f, 50f).pad(6f);
-        buttons().addButton("$text.cancel", this::hide);
-        buttons().addButton("$text.ok", () -> {
+        buttons().button("$text.cancel", this::hide);
+        buttons().button("$text.ok", () -> {
             current.a = 1f;
             cons.accept(current);
             hide();

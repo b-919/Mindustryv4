@@ -118,9 +118,9 @@ public class BlockConsumeFragment extends Fragment{
                 }).get().act(0);
 
                 Table result = table.table(out -> {
-                    out.addImage(c.getIcon()).size(10 * scale).color(Color.DARK_GRAY).padRight(-10 * scale).padBottom(-scale * 2);
-                    out.addImage(c.getIcon()).size(10 * scale).color(Palette.accent);
-                    out.addImage("icon-missing").size(10 * scale).color(Palette.remove).padLeft(-10 * scale);
+                    out.image(c.getIcon()).size(10 * scale).color(Color.DARK_GRAY).padRight(-10 * scale).padBottom(-scale * 2);
+                    out.image(c.getIcon()).size(10 * scale).color(Palette.accent);
+                    out.image("icon-missing").size(10 * scale).color(Palette.remove).padLeft(-10 * scale);
                 }).size(10 * scale).get();
 
                 result.hovered(() -> hovered[0] = true);

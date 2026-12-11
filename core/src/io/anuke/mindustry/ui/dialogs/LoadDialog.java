@@ -68,25 +68,25 @@ public class LoadDialog extends FloatingDialog{
             button.table(t -> {
                 t.right();
 
-                t.addImageButton("icon-floppy", "emptytoggle", 14 * 3, () -> {
+                t.imageButton("icon-floppy", "emptytoggle", 14 * 3, () -> {
                     slot.setAutosave(!slot.isAutosave());
                 }).checked(slot.isAutosave()).right();
 
-                t.addImageButton("icon-trash", "empty", 14 * 3, () -> {
+                t.imageButton("icon-trash", "empty", 14 * 3, () -> {
                     ui.showConfirm("$text.confirm", "$text.save.delete.confirm", () -> {
                         slot.delete();
                         setup();
                     });
                 }).size(14 * 3).right();
 
-                t.addImageButton("icon-pencil-small", "empty", 14 * 3, () -> {
+                t.imageButton("icon-pencil-small", "empty", 14 * 3, () -> {
                     ui.showTextInput("$text.save.rename", "$text.save.rename.text", slot.getName(), text -> {
                         slot.setName(text);
                         setup();
                     });
                 }).size(14 * 3).right();
 
-                t.addImageButton("icon-save", "empty", 14 * 3, () -> {
+                t.imageButton("icon-save", "empty", 14 * 3, () -> {
                     if(!ios){
                         Platform.instance.showFileChooser(Bundles.get("text.save.export"), "Mindustry Save", file -> {
                             try{
@@ -146,7 +146,7 @@ public class LoadDialog extends FloatingDialog{
         if(!valids){
 
             slots.row();
-            slots.addButton("$text.save.none", () -> {
+            slots.button("$text.save.none", () -> {
             }).disabled(true).fillX().margin(20f).minWidth(340f).height(80f).pad(4f);
         }
 
@@ -154,7 +154,7 @@ public class LoadDialog extends FloatingDialog{
 
         if(ios) return;
 
-        slots.addImageTextButton("$text.save.import", "icon-add", 14 * 3, () -> {
+        slots.imageTextButton("$text.save.import", "icon-add", 14 * 3, () -> {
             Platform.instance.showFileChooser(Bundles.get("text.save.import"), "Mindustry Save", file -> {
                 if(SaveIO.isSaveValid(file)){
                     try{

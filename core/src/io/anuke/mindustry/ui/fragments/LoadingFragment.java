@@ -18,14 +18,14 @@ public class LoadingFragment extends Fragment{
             t.setTouchable(Touchable.enabled);
             t.add().height(70f).row();
 
-            t.addImage("white").growX().height(3f).pad(4f).growX().get().setColor(Palette.accent);
+            t.image("white").growX().height(3f).pad(4f).growX().get().setColor(Palette.accent);
             t.row();
             t.add("$text.loading").name("namelabel").pad(10f);
             t.row();
-            t.addImage("white").growX().height(3f).pad(4f).growX().get().setColor(Palette.accent);
+            t.image("white").growX().height(3f).pad(4f).growX().get().setColor(Palette.accent);
             t.row();
 
-            button = t.addButton("$text.cancel", () -> {}).pad(20).size(250f, 70f).visible(false).get();
+            button = t.button("$text.cancel", () -> {}).pad(20).size(250f, 70f).visible(false).get();
             table = t;
         });
     }

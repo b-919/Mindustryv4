@@ -30,7 +30,7 @@ public class MapsDialog extends FloatingDialog{
         super("$text.maps");
 
         addCloseButton();
-        buttons().addImageTextButton("$text.editor.importmap", "icon-add", 14 * 2, () -> {
+        buttons().imageTextButton("$text.editor.importmap", "icon-add", 14 * 2, () -> {
             Platform.instance.showFileChooser("$text.editor.importmap", "Map File", file -> {
                 try{
                     DataInputStream stream = new DataInputStream(file.read());
@@ -86,12 +86,12 @@ public class MapsDialog extends FloatingDialog{
                 maps.row();
             }
 
-            TextButton button = maps.addButton("", "clear", () -> showMapInfo(map)).width(mapsize).pad(8).get();
+            TextButton button = maps.button("", "clear", () -> showMapInfo(map)).width(mapsize).pad(8).get();
             button.clearChildren();
             button.margin(9);
             button.add(map.meta.tags.get("name", map.name)).growX().center().get().setEllipsis(true);
             button.row();
-            button.addImage("white").growX().pad(4).color(Color.GRAY);
+            button.image("white").growX().pad(4).color(Color.GRAY);
             button.row();
             button.stack(new Image(map.texture).setScaling(Scaling.fit), new BorderImage(map.texture).setScaling(Scaling.fit)).size(mapsize - 20f);
             button.row();
@@ -146,7 +146,7 @@ public class MapsDialog extends FloatingDialog{
 
         table.row();
 
-        table.addImageTextButton("$text.editor.openin", "icon-load-map", 16 * 2, () -> {
+        table.imageTextButton("$text.editor.openin", "icon-load-map", 16 * 2, () -> {
             try{
                 Vars.ui.editor.beginEditMap(map.stream.get());
                 dialog.hide();
@@ -157,7 +157,7 @@ public class MapsDialog extends FloatingDialog{
             }
         }).fillX().height(54f).marginLeft(10);
 
-        table.addImageTextButton("$text.delete", "icon-trash-16", 16 * 2, () -> {
+        table.imageTextButton("$text.delete", "icon-trash-16", 16 * 2, () -> {
             ui.showConfirm("$text.confirm", Bundles.format("text.map.delete", map.name), () -> {
                 world.maps.removeMap(map);
                 dialog.hide();

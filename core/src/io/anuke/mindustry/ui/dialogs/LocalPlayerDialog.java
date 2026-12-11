@@ -25,7 +25,7 @@ public class LocalPlayerDialog extends FloatingDialog{
         content().clear();
 
         if(players.length > 1){
-            content().addImageButton("icon-cancel", 14 * 2, () -> {
+            content().imageButton("icon-cancel", 14 * 2, () -> {
                 control.removePlayer();
                 rebuild();
             }).size(50f, size).pad(5).bottom();
@@ -52,7 +52,7 @@ public class LocalPlayerDialog extends FloatingDialog{
         }
 
         if(players.length < 4){
-            content().addImageButton("icon-add", 14 * 2, () -> {
+            content().imageButton("icon-add", 14 * 2, () -> {
                 control.addPlayer(players.length);
                 rebuild();
             }).size(50f, size).pad(5).bottom();

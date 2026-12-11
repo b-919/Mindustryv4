@@ -86,7 +86,7 @@ public class LightBlock extends PowerBlock {
     public void buildTable(Tile tile, Table table) {
         LightEntity entity = tile.entity();
 
-        table.addImageButton("icon-pencil", 40, () -> {
+        table.imageButton("icon-pencil", 40, () -> {
             new ColorPickerDialog().show(Tmp.c1.set(entity.color), color -> entity.color = Hue.rgb(color));
         });
     }

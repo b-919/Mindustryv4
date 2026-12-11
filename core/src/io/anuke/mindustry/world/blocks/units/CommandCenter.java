@@ -98,7 +98,7 @@ public class CommandCenter extends Block{
 
         for(UnitCommand cmd : UnitCommand.values()){
             if(!cmd.commandCenter) continue;
-            buttons.addImageButton("command-" + cmd.name(), "clear-toggle", 8*3, () -> threads.run(() -> Call.onCommandCenterSet(players[0], tile, cmd)))
+            buttons.imageButton("command-" + cmd.name(), "clear-toggle", 8*3, () -> threads.run(() -> Call.onCommandCenterSet(players[0], tile, cmd)))
             .size(38f).checked(entity.command == cmd).group(group);
         }
         table.add(buttons);

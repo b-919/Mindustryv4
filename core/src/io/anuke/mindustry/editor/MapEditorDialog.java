@@ -23,6 +23,7 @@ import io.anuke.mindustry.maps.MapTileData;
 import io.anuke.mindustry.ui.dialogs.FloatingDialog;
 import io.anuke.mindustry.world.Block;
 import io.anuke.mindustry.world.blocks.Prop;
+import io.anuke.ucore.scene.ui.layout.Scl;
 import io.anuke.ucore.core.Core;
 import io.anuke.ucore.core.Events;
 import io.anuke.ucore.core.Graphics;
@@ -35,7 +36,6 @@ import io.anuke.ucore.scene.actions.Actions;
 import io.anuke.ucore.scene.ui.*;
 import io.anuke.ucore.scene.ui.layout.Stack;
 import io.anuke.ucore.scene.ui.layout.Table;
-import io.anuke.ucore.scene.ui.layout.Unit;
 import io.anuke.ucore.scene.utils.UIUtils;
 import io.anuke.ucore.util.Bundles;
 import io.anuke.ucore.util.Log;
@@ -86,23 +86,23 @@ public class MapEditorDialog extends Dialog implements Disposable{
         menu.content().table(t -> {
             t.defaults().size(swidth, 60f).padBottom(5).padRight(5).padLeft(5);
 
-            t.addImageTextButton("$text.editor.savemap", "icon-floppy-16", isize, this::save).size(swidth * 2f + 10, 60f).colspan(2);
+            t.imageTextButton("$text.editor.savemap", "icon-floppy-16", isize, this::save).size(swidth * 2f + 10, 60f).colspan(2);
 
             t.row();
 
-            t.addImageTextButton("$text.editor.mapinfo", "icon-pencil", isize, () -> {
+            t.imageTextButton("$text.editor.mapinfo", "icon-pencil", isize, () -> {
                 infoDialog.show();
                 menu.hide();
             });
 
-            t.addImageTextButton("$text.editor.resize", "icon-resize", isize, () -> {
+            t.imageTextButton("$text.editor.resize", "icon-resize", isize, () -> {
                 resizeDialog.show();
                 menu.hide();
             });
 
             t.row();
 
-            t.addImageTextButton("$text.editor.import", "icon-load-map", isize, () ->
+            t.imageTextButton("$text.editor.import", "icon-load-map", isize, () ->
                     createDialog("$text.editor.import",
                             "$text.editor.importmap", "$text.editor.importmap.description", "icon-load-map", (Runnable) loadDialog::show,
                             "$text.editor.importfile", "$text.editor.importfile.description", "icon-file", (Runnable) () -> {
@@ -139,7 +139,7 @@ public class MapEditorDialog extends Dialog implements Disposable{
                             }, true, "png");
 						}));
 
-            t.addImageTextButton("$text.editor.export", "icon-save-map", isize, () -> createDialog("$text.editor.export",
+            t.imageTextButton("$text.editor.export", "icon-save-map", isize, () -> createDialog("$text.editor.export",
                     "$text.editor.exportfile", "$text.editor.exportfile.description", "icon-file", (Runnable) () -> {
                         Platform.instance.showFileChooser("$text.saveimage", "Map Files", file -> {
                             file = file.parent().child(file.nameWithoutExtension() + "." + mapExtension);
@@ -161,14 +161,14 @@ public class MapEditorDialog extends Dialog implements Disposable{
 
             t.row();
 
-            t.addImageTextButton("$text.editor.generate", "icon-redo", isize, () -> {
+            t.imageTextButton("$text.editor.generate", "icon-redo", isize, () -> {
                 mapGenDialog.show();
                 menu.hide();
             }).size(swidth * 2f + 10, 60f).colspan(2);
 
             t.row();
 
-            t.addImageTextButton("$text.editor.sectorgenerate", "icon-redo", isize, () -> {
+            t.imageTextButton("$text.editor.sectorgenerate", "icon-redo", isize, () -> {
                 sectorGenDialog.show();
                 menu.hide();
             }).size(swidth * 2f + 10, 60f).colspan(2);
@@ -180,7 +180,7 @@ public class MapEditorDialog extends Dialog implements Disposable{
 
         menu.content().row();
 
-        menu.content().addImageTextButton("$text.quit", "icon-back", isize, () -> {
+        menu.content().imageTextButton("$text.quit", "icon-back", isize, () -> {
             tryExit();
             menu.hide();
         }).padTop(-5).size(swidth * 2f + 10, 60f);
@@ -303,7 +303,7 @@ public class MapEditorDialog extends Dialog implements Disposable{
             String iconname = (String) arguments[i + 2];
             Runnable listenable = (Runnable) arguments[i + 3];
 
-            TextButton button = dialog.content().addButton(name, () -> {
+            TextButton button = dialog.content().button(name, () -> {
                 listenable.run();
                 dialog.hide();
                 menu.hide();
@@ -311,7 +311,7 @@ public class MapEditorDialog extends Dialog implements Disposable{
 
             button.clearChildren();
             button.table("button", t -> {
-                t.addImage(iconname).size(16 * 3);
+                t.image(iconname).size(16 * 3);
                 t.update(() -> t.background(button.getClickListener().isOver() ? "button-over" : "button"));
             }).padLeft(-10).padBottom(-3).size(h);
             button.table(t -> {
@@ -389,7 +389,7 @@ public class MapEditorDialog extends Dialog implements Disposable{
     public void build(){
         float amount = 10f, baseSize = 60f;
 
-        float size = mobile ? (int) (Math.min(Gdx.graphics.getHeight(), Gdx.graphics.getWidth()) / amount / Unit.dp.scl(1f)) :
+        float size = mobile ? (int) (Math.min(Gdx.graphics.getHeight(), Gdx.graphics.getWidth()) / amount / Scl.scl(1f)) :
                 Math.min(Gdx.graphics.getDisplayMode().height / amount, baseSize);
 
         clearChildren();
@@ -418,16 +418,16 @@ public class MapEditorDialog extends Dialog implements Disposable{
 
                 tools.defaults().size(size, size);
 
-                tools.addImageButton("icon-menu-large", "clear", 16 * 2f, menu::show);
+                tools.imageButton("icon-menu-large", "clear", 16 * 2f, menu::show);
 
-                ImageButton grid = tools.addImageButton("icon-grid", "clear-toggle", 16 * 2f, () -> view.setGrid(!view.isGrid())).get();
+                ImageButton grid = tools.imageButton("icon-grid", "clear-toggle", 16 * 2f, () -> view.setGrid(!view.isGrid())).get();
 
                 addTool.accept(EditorTool.zoom);
 
                 tools.row();
 
-                ImageButton undo = tools.addImageButton("icon-undo", "clear", 16 * 2f, () -> view.undo()).get();
-                ImageButton redo = tools.addImageButton("icon-redo", "clear", 16 * 2f, () -> view.redo()).get();
+                ImageButton undo = tools.imageButton("icon-undo", "clear", 16 * 2f, () -> view.undo()).get();
+                ImageButton redo = tools.imageButton("icon-redo", "clear", 16 * 2f, () -> view.redo()).get();
 
                 addTool.accept(EditorTool.pick);
 
@@ -449,7 +449,7 @@ public class MapEditorDialog extends Dialog implements Disposable{
                 addTool.accept(EditorTool.fill);
                 addTool.accept(EditorTool.elevation);
 
-                ImageButton rotate = tools.addImageButton("icon-arrow-16", "clear", 16 * 2f, () -> editor.setDrawRotation((editor.getDrawRotation() + 1) % 4)).get();
+                ImageButton rotate = tools.imageButton("icon-arrow-16", "clear", 16 * 2f, () -> editor.setDrawRotation((editor.getDrawRotation() + 1) % 4)).get();
                 rotate.getImage().update(() -> {
                     rotate.getImage().setRotation(editor.getDrawRotation() * 90);
                     rotate.getImage().setOrigin(Align.center);
@@ -502,13 +502,13 @@ public class MapEditorDialog extends Dialog implements Disposable{
 
                 mid.table("underline", t -> {
                     t.margin(0);
-                    t.addImageButton("icon-arrow-left", "clear-partial", 16 * 2f, () -> editor.setDrawElevation(editor.getDrawElevation() - 1))
+                    t.imageButton("icon-arrow-left", "clear-partial", 16 * 2f, () -> editor.setDrawElevation(editor.getDrawElevation() - 1))
                     .disabled(b -> editor.getDrawElevation() <= -1).size(size);
 
                     t.label(() -> editor.getDrawElevation() == -1 ? "$text.editor.slope" : (editor.getDrawElevation() + ""))
                     .size(size).get().setAlignment(Align.center, Align.center);
 
-                    t.addImageButton("icon-arrow-right", "clear-partial", 16 * 2f, () -> editor.setDrawElevation(editor.getDrawElevation() + 1))
+                    t.imageButton("icon-arrow-right", "clear-partial", 16 * 2f, () -> editor.setDrawElevation(editor.getDrawElevation() + 1))
                     .disabled(b -> editor.getDrawElevation() >= 63).size(size);
                 }).colspan(3).height(size).width(size * 3f);
 
@@ -516,12 +516,12 @@ public class MapEditorDialog extends Dialog implements Disposable{
 
                 mid.table("underline", t -> {
                     t.top();
-                    t.addCheck("$text.editor.showfloor", editor.showFloor(), b -> {
+                    t.check("$text.editor.showfloor", editor.showFloor(), b -> {
                         editor.setShowFloor(b);
                         editor.renderer().updateAll();
                     }).growX().left();
                     t.row();
-                    t.addCheck("$text.editor.showbuildings", editor.showBuildings(), b -> {
+                    t.check("$text.editor.showbuildings", editor.showBuildings(), b -> {
                         editor.setShowBuildings(b);
                         editor.renderer().updateAll();
                     }).growX().left();
@@ -529,7 +529,7 @@ public class MapEditorDialog extends Dialog implements Disposable{
 
                 if(!mobile){
                     mid.row();
-                    mid.addButton("$text.editor.center", view::center).colspan(3).width(size * 3f).height(40).padTop(5);
+                    mid.button("$text.editor.center", view::center).colspan(3).width(size * 3f).height(40).padTop(5);
                 }
 
             }
@@ -605,7 +605,7 @@ public class MapEditorDialog extends Dialog implements Disposable{
         search.setMessageText("$text.editor.search");
 
         table.table("underline", t -> {
-            t.addImage("icon-zoom").size(24f).padLeft(4).padRight(4);
+            t.image("icon-zoom").size(24f).padLeft(4).padRight(4);
             t.add(search).growX().padTop(3).padBottom(3).padRight(4);
         }).growX();
 

@@ -62,13 +62,13 @@ public class CustomGameDialog extends FloatingDialog{
         for(GameMode mode : GameMode.values()){
             if(mode.hidden) continue;
 
-            modes.addButton("$mode." + mode.name() + ".name", "toggle", () -> state.mode = mode)
+            modes.button("$mode." + mode.name() + ".name", "toggle", () -> state.mode = mode)
                 .update(b -> b.setChecked(state.mode == mode)).group(group).size(140f, 54f);
             if(i++ % 2 == 1) modes.row();
         }
         selmode.add(modes);
-        selmode.addButton("?", this::displayGameModeHelp).width(50f).fillY().padLeft(18f);
-        selmode.addImageButton("icon-tools", this::displayGameModeRules).size(50f, 54f).padLeft(6f);
+        selmode.button("?", this::displayGameModeHelp).width(50f).fillY().padLeft(18f);
+        selmode.imageButton("icon-tools", this::displayGameModeRules).size(50f, 54f).padLeft(6f);
 
         content().add(selmode);
         content().row();
@@ -82,17 +82,17 @@ public class CustomGameDialog extends FloatingDialog{
         sdif.add("$setting.difficulty.name").padRight(15f);
 
         sdif.defaults().height(s + 4);
-        sdif.addImageButton("icon-arrow-left", 10 * 3, () -> {
+        sdif.imageButton("icon-arrow-left", 10 * 3, () -> {
             state.difficulty = (ds[Mathf.mod(state.difficulty.ordinal() - 1, ds.length)]);
         }).width(s);
 
-        sdif.addButton("", () -> {})
+        sdif.button("", () -> {})
         .update(t -> {
             t.setText(state.difficulty.toString());
             t.setTouchable(Touchable.disabled);
         }).width(180f);
 
-        sdif.addImageButton("icon-arrow-right", 10 * 3, () -> {
+        sdif.imageButton("icon-arrow-right", 10 * 3, () -> {
             state.difficulty = (ds[Mathf.mod(state.difficulty.ordinal() + 1, ds.length)]);
         }).width(s);
 
@@ -134,7 +134,7 @@ public class CustomGameDialog extends FloatingDialog{
             i++;
         }
 
-        ImageButton gen = maps.addImageButton("icon-editor", "clear", 16*4, () -> {
+        ImageButton gen = maps.imageButton("icon-editor", "clear", 16*4, () -> {
             hide();
             world.generator.playRandomMap();
         }).growY().get();
@@ -164,7 +164,7 @@ public class CustomGameDialog extends FloatingDialog{
 
         d.content().add(pane).width(Math.min(480f, Gdx.graphics.getWidth() - 30f))
                 .height(Math.min(520f, Gdx.graphics.getHeight() - 90f));
-        d.buttons().addButton("$text.ok", d::hide).size(110, 50).pad(10f);
+        d.buttons().button("$text.ok", d::hide).size(110, 50).pad(10f);
         d.keyDown(Keys.ESCAPE, d::hide);
         d.keyDown(Keys.BACK, d::hide);
         d.show();
@@ -183,17 +183,17 @@ public class CustomGameDialog extends FloatingDialog{
         table.add("[lightgray]" + mode.description()).width(400f).wrap().left();
         table.row();
         table.row();
-        table.addCheck("Infinite resources", mode.infiniteResources, b -> mode.infiniteResources = b).left();
+        table.check("Infinite resources", mode.infiniteResources, b -> mode.infiniteResources = b).left();
         table.row();
-        table.addCheck("Disable wave timer", mode.disableWaveTimer, b -> mode.disableWaveTimer = b).left();
+        table.check("Disable wave timer", mode.disableWaveTimer, b -> mode.disableWaveTimer = b).left();
         table.row();
-        table.addCheck("Disable waves", mode.disableWaves, b -> mode.disableWaves = b).left();
+        table.check("Disable waves", mode.disableWaves, b -> mode.disableWaves = b).left();
         table.row();
-        table.addCheck("Show mission", mode.showMission, b -> mode.showMission = b).left();
+        table.check("Show mission", mode.showMission, b -> mode.showMission = b).left();
         table.row();
-        table.addCheck("Enemy cheat", mode.enemyCheat, b -> mode.enemyCheat = b).left();
+        table.check("Enemy cheat", mode.enemyCheat, b -> mode.enemyCheat = b).left();
         table.row();
-        table.addCheck("PvP", mode.isPvp, b -> mode.isPvp = b).left();
+        table.check("PvP", mode.isPvp, b -> mode.isPvp = b).left();
         table.row();
         table.add("Tech Tree").padTop(8f).left();
         table.row();
@@ -205,7 +205,7 @@ public class CustomGameDialog extends FloatingDialog{
         int ti = 0;
         for(int i = 0; i < TechTree.all().size; i++){
             String tree = TechTree.all().get(i);
-            techs.addButton(TechTree.localizedName(tree), "toggle", () -> {
+            techs.button(TechTree.localizedName(tree), "toggle", () -> {
                 state.techTree = tree.equals(TechTree.defaultTech) ? null : tree;
             }).update(b -> {
                 String current = state.techTree == null ? TechTree.defaultTech : state.techTree;
@@ -225,7 +225,7 @@ public class CustomGameDialog extends FloatingDialog{
         for(Team team : Team.all){
             if(team == Team.none || team == Team.themass) continue;
 
-            playerTeams.addButton("$team." + team.name() + ".name", "toggle", () -> state.playerTeam = team)
+            playerTeams.button("$team." + team.name() + ".name", "toggle", () -> state.playerTeam = team)
                 .update(b -> b.setChecked(state.playerTeam == team)).group(playerTeamGroup).size(140f, 54f);
             if(pi++ % 2 == 1) playerTeams.row();
         }
@@ -242,26 +242,26 @@ public class CustomGameDialog extends FloatingDialog{
         for(Team team : Team.all){
             if(team == Team.none) continue;
 
-            enemies.addButton("$team." + team.name() + ".name", "toggle", () -> state.enemyTeam = team)
+            enemies.button("$team." + team.name() + ".name", "toggle", () -> state.enemyTeam = team)
                 .update(b -> b.setChecked(state.enemyTeam == team)).group(enemyGroup).size(140f, 54f);
             if(j++ % 2 == 1) enemies.row();
         }
 
         table.add(enemies).left();
         table.row();
-        table.addCheck("$text.customgame.allowRandomInfection", state.allowMassInfection, b -> state.allowMassInfection = b).left();
+        table.check("$text.customgame.allowRandomInfection", state.allowMassInfection, b -> state.allowMassInfection = b).left();
         table.row();
-        table.addCheck("$text.customgame.startWithBiomass", state.startWithBiomass, b -> state.startWithBiomass = b).left();
+        table.check("$text.customgame.startWithBiomass", state.startWithBiomass, b -> state.startWithBiomass = b).left();
         table.row();
 
         table.add("Map Darkness: " + (int)(state.darkness * 100) + "%").update(l -> l.setText("Map Darkness: " + (int)(state.darkness * 100) + "%")).padTop(8f).left();
         table.row();
-        table.addSlider(0f, 1f, 0.01f, state.darkness, f -> {
+        table.slider(0f, 1f, 0.01f, state.darkness, f -> {
             state.darkness = f;
             control.customDarkness = true;
         }).width(200f).left();
         table.row();
-        table.addButton("$text.weather.title", weatherDialog::show).size(200f, 40f).left();
+        table.button("$text.weather.title", weatherDialog::show).size(200f, 40f).left();
         table.row();
         table.add("$text.weather.rules.info", Color.GRAY).wrap().width(300f).left().padBottom(6f);
         table.row();
@@ -271,7 +271,7 @@ public class CustomGameDialog extends FloatingDialog{
         for(Team team : Team.all){
             if(team == Team.none || team == Team.themass) continue;
 
-            table.addCheck("$team." + team.name() + ".name", (state.rtsAIBits & (1L << team.ordinal())) != 0, b -> {
+            table.check("$team." + team.name() + ".name", (state.rtsAIBits & (1L << team.ordinal())) != 0, b -> {
                 if(b){
                     state.rtsAIBits |= (1L << team.ordinal());
                 }else{
@@ -286,7 +286,7 @@ public class CustomGameDialog extends FloatingDialog{
 
         d.content().add(pane).width(Math.min(480f, Gdx.graphics.getWidth() - 30f))
                 .height(Math.min(640f, Gdx.graphics.getHeight() - 90f));
-        d.buttons().addButton("$text.ok", d::hide).size(110, 50).pad(10f);
+        d.buttons().button("$text.ok", d::hide).size(110, 50).pad(10f);
         d.keyDown(Keys.ESCAPE, d::hide);
         d.keyDown(Keys.BACK, d::hide);
         d.show();

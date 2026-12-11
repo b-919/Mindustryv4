@@ -35,14 +35,14 @@ public abstract class Platform {
 
             TextField[] use = {null};
 
-            dialog.content().addImageButton("icon-copy", "clear", 16*3, () -> use[0].copy())
+            dialog.content().imageButton("icon-copy", "clear", 16*3, () -> use[0].copy())
                     .visible(() -> use[0] != null && use[0].getSelection() != null && !use[0].getSelection().isEmpty()).width(65f);
 
-            dialog.content().addImageButton("icon-paste", "clear", 16*3, () ->
+            dialog.content().imageButton("icon-paste", "clear", 16*3, () ->
                     use[0].paste(Gdx.app.getClipboard().getContents(), false))
                     .visible(() -> Gdx.app.getClipboard().getContents() != null && !Gdx.app.getClipboard().getContents().isEmpty()).width(65f);
 
-            TextField to = dialog.content().addField(field.getText() == null ? "" : field.getText(), t-> {}).pad(15).width(250f).get();
+            TextField to = dialog.content().field(field.getText() == null ? "" : field.getText(), t-> {}).pad(15).width(250f).get();
             to.setMaxLength(maxLength);
             to.keyDown(Keys.ENTER, () -> {
                 if(dialog.content().find("okb") != null){
@@ -52,7 +52,7 @@ public abstract class Platform {
 
             use[0] = to;
 
-            dialog.content().addButton("$text.ok", () -> {
+            dialog.content().button("$text.ok", () -> {
                 if(to == null || field == null) return;
                 field.clearText();
                 field.appendText(to.getText() == null ? "" : to.getText());

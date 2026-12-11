@@ -57,22 +57,22 @@ public class OpenWorldStartDialog extends FloatingDialog{
         newWorldTable.defaults().pad(4f);
 
         newWorldTable.add("$text.openworld.name").padRight(10f);
-        newWorldTable.addField("", text -> worldName = text).size(180f, 40f);
+        newWorldTable.field("", text -> worldName = text).size(180f, 40f);
         newWorldTable.row();
 
         newWorldTable.add("$text.openworld.seed").padRight(10f);
-        newWorldTable.addField("", text -> seedText = text).size(180f, 40f);
+        newWorldTable.field("", text -> seedText = text).size(180f, 40f);
         newWorldTable.row();
 
         newWorldTable.add("$setting.difficulty.name").padRight(10f);
         Table difButtons = new Table();
         difButtons.defaults().size(60f, 34f);
-        difButtons.addImageButton("icon-arrow-left", 10 * 3, () -> {
+        difButtons.imageButton("icon-arrow-left", 10 * 3, () -> {
             state.difficulty = Difficulty.values()[
                 Mathf.mod(state.difficulty.ordinal() - 1, Difficulty.values().length)];
         });
-        difButtons.addButton("", "toggle", () -> {}).update(b -> b.setText(state.difficulty.toString())).disabled(true).size(90f, 34f);
-        difButtons.addImageButton("icon-arrow-right", 10 * 3, () -> {
+        difButtons.button("", "toggle", () -> {}).update(b -> b.setText(state.difficulty.toString())).disabled(true).size(90f, 34f);
+        difButtons.imageButton("icon-arrow-right", 10 * 3, () -> {
             state.difficulty = Difficulty.values()[
                 Mathf.mod(state.difficulty.ordinal() + 1, Difficulty.values().length)];
         });
@@ -85,7 +85,7 @@ public class OpenWorldStartDialog extends FloatingDialog{
         ButtonGroup<TextButton> techGroup = new ButtonGroup<>();
         for(int i = 0; i < TechTree.all().size; i++){
             String tree = TechTree.all().get(i);
-            techButtons.addButton(TechTree.localizedName(tree), "toggle", () -> techTree = tree)
+            techButtons.button(TechTree.localizedName(tree), "toggle", () -> techTree = tree)
                 .update(b -> b.setChecked(tree.equals(techTree))).group(techGroup).size(90f, 34f);
             if(i % 2 == 1) techButtons.row();
         }
@@ -95,7 +95,7 @@ public class OpenWorldStartDialog extends FloatingDialog{
         main.add(newWorldTable).colspan(2).left().padBottom(8f);
         main.row();
 
-        main.addButton("$text.openworld.start", this::startNewWorld).size(200f, 45f).colspan(2).padTop(5f);
+        main.button("$text.openworld.start", this::startNewWorld).size(200f, 45f).colspan(2).padTop(5f);
         main.row();
 
         // Load World Section
@@ -119,7 +119,7 @@ public class OpenWorldStartDialog extends FloatingDialog{
                 button.defaults().left();
                 button.table(t -> {
                     t.right();
-                    t.addImageButton("icon-trash", "empty", 14 * 3, () -> {
+                    t.imageButton("icon-trash", "empty", 14 * 3, () -> {
                         ui.showConfirm("$text.confirm", "$text.openworld.delete.confirm", () -> {
                             saveManager.deleteWorld(saveName);
                             rebuild();

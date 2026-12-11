@@ -106,7 +106,7 @@ public class Teleporter extends PowerBlock{
 
         for(int i = 0; i < colors; i++){
             final int f = i;
-            ImageButton button = cont.addImageButton("white", "clear-toggle", 24, () -> {
+            ImageButton button = cont.imageButton("white", "clear-toggle", 24, () -> {
                 lastColor = (byte)f;
                 Call.setTeleporterColor(null, tile, (byte)f);
             }).group(group).get();

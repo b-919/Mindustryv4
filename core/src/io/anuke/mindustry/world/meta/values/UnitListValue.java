@@ -17,7 +17,7 @@ public class UnitListValue implements StatValue{
         for(UnitType unit : units){
             table.table(t -> {
                 t.left();
-                t.addImage(unit.getContentIcon()).size(8 * 4);
+                t.image(unit.getContentIcon()).size(8 * 4);
                 t.add("[accent]" + unit.localizedName() + "[]").padLeft(4);
             }).padTop(3f);
             table.row();

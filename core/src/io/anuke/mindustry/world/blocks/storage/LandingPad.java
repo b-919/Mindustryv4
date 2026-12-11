@@ -226,7 +226,7 @@ public class LandingPad extends Block {
     public void buildTable(Tile tile, Table table) {
         LandingPadEntity entity = (LandingPadEntity)tile.entity;
 
-        table.addButton("None", "clear", () -> {
+        table.button("None", "clear", () -> {
             entity.targetItem = null;
         }).size(80, 40).pad(4);
 
@@ -234,7 +234,7 @@ public class LandingPad extends Block {
         for (Item item : launchManager.getInventory().keys()) {
             if (launchManager.getAmount(item) <= 0) continue;
 
-            ImageButton button = table.addImageButton("white", "clear-toggle", 24, () -> {
+            ImageButton button = table.imageButton("white", "clear-toggle", 24, () -> {
                 entity.targetItem = item;
             }).size(44, 44).pad(4).get();
             button.getStyle().imageUp = new io.anuke.ucore.scene.style.TextureRegionDrawable(item.region);

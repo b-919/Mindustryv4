@@ -36,14 +36,14 @@ public class MapGenerateDialog extends FloatingDialog{
         this.editor = editor;
         addCloseButton();
 
-        buttons().addImageTextButton("$text.editor.generate", "icon-redo", 30f, () -> {
+        buttons().imageTextButton("$text.editor.generate", "icon-redo", 30f, () -> {
             ui.loadGraphics(() -> {
                 applyFilters();
                 hide();
             });
         }).size(200f, 60f);
 
-        buttons().addImageTextButton("$text.filter.randomize", "icon-redo", 30f, () -> {
+        buttons().imageTextButton("$text.filter.randomize", "icon-redo", 30f, () -> {
             for(GenerateFilter filter : filters){
                 filter.randomize();
             }
@@ -51,9 +51,9 @@ public class MapGenerateDialog extends FloatingDialog{
             markDirty();
         }).size(200f, 60f);
 
-        buttons().addImageTextButton("$text.filter.add", "icon-add", 30f, this::showAdd).size(200f, 60f);
+        buttons().imageTextButton("$text.filter.add", "icon-add", 30f, this::showAdd).size(200f, 60f);
 
-        buttons().addImageTextButton("$text.filter.forceupdate", "icon-refresh", 30f, this::updatePreview).size(200f, 60f);
+        buttons().imageTextButton("$text.filter.forceupdate", "icon-refresh", 30f, this::updatePreview).size(200f, 60f);
 
         shown(this::setup);
         hidden(this::cleanup);
@@ -135,13 +135,13 @@ public class MapGenerateDialog extends FloatingDialog{
                     header.defaults().left();
                     header.add(f.name()).width(200f).padRight(4);
 
-                    header.addButton("x", () -> {
+                    header.button("x", () -> {
                         filters.removeIndex(idx);
                         rebuildFilters();
                         markDirty();
                     }).size(40f, 32f);
 
-                    header.addButton("+", () -> {
+                    header.button("+", () -> {
                         GenerateFilter copy = f.copy();
                         copy.randomize();
                         filters.insert(idx + 1, copy);
@@ -150,14 +150,14 @@ public class MapGenerateDialog extends FloatingDialog{
                     }).size(40f, 32f);
 
                     if(idx > 0){
-                        header.addButton("^", () -> {
+                        header.button("^", () -> {
                             filters.swap(idx, idx - 1);
                             rebuildFilters();
                             markDirty();
                         }).size(40f, 32f);
                     }
                     if(idx < filters.size - 1){
-                        header.addButton("v", () -> {
+                        header.button("v", () -> {
                             filters.swap(idx, idx + 1);
                             rebuildFilters();
                             markDirty();
@@ -213,7 +213,7 @@ public class MapGenerateDialog extends FloatingDialog{
     }
 
     void addFilterButton(Table p, FloatingDialog dialog, String name, Supplier<GenerateFilter> creator){
-        p.addButton(name, () -> {
+        p.button(name, () -> {
             GenerateFilter filter = creator.get();
             filter.randomize();
             filters.add(filter);

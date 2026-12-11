@@ -31,7 +31,7 @@ public class MapLoadDialog extends FloatingDialog{
         });
 
         buttons().defaults().size(200f, 50f);
-        buttons().addButton("$text.cancel", this::hide);
+        buttons().button("$text.cancel", this::hide);
         buttons().add(button);
     }
 

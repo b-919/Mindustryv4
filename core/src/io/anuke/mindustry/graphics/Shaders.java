@@ -9,12 +9,12 @@ import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.graphics.Texture.TextureWrap;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.graphics.glutils.ShaderProgram;
+import io.anuke.ucore.scene.ui.layout.Scl;
 import io.anuke.ucore.core.Core;
 import io.anuke.ucore.core.Settings;
 import io.anuke.ucore.core.Timers;
 import io.anuke.ucore.graphics.Draw;
 import io.anuke.ucore.graphics.Shader;
-import io.anuke.ucore.scene.ui.layout.Unit;
 import io.anuke.ucore.util.Mathf;
 
 public class Shaders{
@@ -146,7 +146,7 @@ public class Shaders{
             shader.setUniformf("u_resolution", Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
             shader.setUniformf("u_time", phase);
             shader.setUniformf("u_uv", Draw.getBlankRegion().getU(), Draw.getBlankRegion().getV());
-            shader.setUniformf("u_scl", Unit.dp.scl(1f));
+            shader.setUniformf("u_scl", Scl.scl(1f));
             shader.setUniformf("u_uv2", Draw.getBlankRegion().getU2(), Draw.getBlankRegion().getV2());
             shader.setUniformf("u_color1", color1.r, color1.g, color1.b);
             shader.setUniformf("u_color2", color2.r, color2.g, color2.b);
@@ -190,7 +190,7 @@ public class Shaders{
             shader.setUniformf("u_time", time);
             shader.setUniformf("u_uv", Draw.getBlankRegion().getU(), Draw.getBlankRegion().getV());
             shader.setUniformf("u_uv2", Draw.getBlankRegion().getU2(), Draw.getBlankRegion().getV2());
-            shader.setUniformf("u_scl", Unit.dp.scl(1f));
+            shader.setUniformf("u_scl", Scl.scl(1f));
             shader.setUniformi("u_texture", 0);
         }
 
@@ -324,8 +324,8 @@ public class Shaders{
 
         @Override
         public void apply(){
-            shader.setUniformf("u_dp", Unit.dp.scl(1f));
-            shader.setUniformf("u_time", Timers.time() / Unit.dp.scl(1f));
+            shader.setUniformf("u_dp", Scl.scl(1f));
+            shader.setUniformf("u_time", Timers.time() / Scl.scl(1f));
             shader.setUniformf("u_offset",
                     Core.camera.position.x - Core.camera.viewportWidth / 2,
                     Core.camera.position.y - Core.camera.viewportHeight / 2);

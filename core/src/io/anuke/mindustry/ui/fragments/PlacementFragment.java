@@ -57,14 +57,14 @@ public class PlacementFragment extends Fragment{
                 full.bottom().left().visible(() -> !state.is(State.menu) && (control.input(0).mode == PlaceMode.schematic || control.input(0).mode == PlaceMode.copying));
                 full.table("button-edge-1", t -> {
                     t.margin(4);
-                    t.addButton("$text.flip.x", () -> {
+                    t.button("$text.flip.x", () -> {
                         if(control.input(0).schematic != null) control.input(0).schematic.flipX();
                     }).size(80, 40);
-                    t.addButton("$text.flip.y", () -> {
+                    t.button("$text.flip.y", () -> {
                         if(control.input(0).schematic != null) control.input(0).schematic.flipY();
                     }).size(80, 40).padLeft(4);
 
-                    t.addImageButton("icon-save", "clear-partial", 8*3, () -> {
+                    t.imageButton("icon-save", "clear-partial", 8*3, () -> {
                         Schematic schematic = control.input(0).schematic;
                         if(schematic != null){
                             ui.showTextInput("$text.schematic.save", "$text.name", schematic.name(), name -> {
@@ -102,7 +102,7 @@ public class PlacementFragment extends Fragment{
 
                         boolean[] unlocked = {false};
 
-                        ImageButton button = blockTable.addImageButton("icon-locked", "select", 8*4, () -> {
+                        ImageButton button = blockTable.imageButton("icon-locked", "select", 8*4, () -> {
                             if(control.unlocks.isUnlocked(recipe)){
                                 input.recipe = input.recipe == recipe ? null : recipe;
                             }
@@ -149,10 +149,10 @@ public class PlacementFragment extends Fragment{
 
                             topTable.table(header -> {
                                 header.left();
-                                header.addImage("icon-copy").size(8*4);
+                                header.image("icon-copy").size(8*4);
                                 header.labelWrap(() -> lastSchematic.name()).left().width(190f).padLeft(5);
                                 header.add().growX();
-                                header.addImageButton("icon-save", "clear-partial", 8*4, () -> {
+                                header.imageButton("icon-save", "clear-partial", 8*4, () -> {
                                     ui.showTextInput("$text.schematic.save", "$text.name", lastSchematic.name(), name -> {
                                         lastSchematic.tags.put("name", name);
                                         lastSchematic.save();
@@ -166,7 +166,7 @@ public class PlacementFragment extends Fragment{
                                 for(ItemStack stack : lastSchematic.requirements()){
                                     req.table(line -> {
                                         line.left();
-                                        line.addImage(stack.item.region).size(8*2);
+                                        line.image(stack.item.region).size(8*2);
                                         line.add(stack.item.localizedName()).color(Color.LIGHT_GRAY).padLeft(2).left();
                                         line.label(() -> {
                                             TileEntity core = players[0].getClosestCore();
@@ -202,7 +202,7 @@ public class PlacementFragment extends Fragment{
                                 header.add().growX();
                                 Recipe recipe = Recipe.getByResult(lastDisplay);
                                 if(recipe != null && control.unlocks.isUnlocked(recipe)){
-                                    header.addButton("?", "clear-partial", () -> ui.content.show(recipe))
+                                    header.button("?", "clear-partial", () -> ui.content.show(recipe))
                                         .size(8 * 5).right();
                                 }
                             }).growX().left();
@@ -216,7 +216,7 @@ public class PlacementFragment extends Fragment{
                                     for(ItemStack stack : recipe.requirements){
                                         req.table(line -> {
                                             line.left();
-                                            line.addImage(stack.item.region).size(8*2);
+                                            line.image(stack.item.region).size(8*2);
                                             line.add(stack.item.localizedName()).color(Color.LIGHT_GRAY).padLeft(2).left();
                                             line.label(() -> {
                                                 TileEntity core = players[0].getClosestCore();
@@ -241,7 +241,7 @@ public class PlacementFragment extends Fragment{
                     });
                 }).colspan(3).fillX().visible(() -> getSelected() != null || tileDisplayBlock() != null || (control.input(0).mode == PlaceMode.schematic && control.input(0).schematic != null)).touchable(Touchable.enabled);
                 frame.row();
-                frame.addImage("blank").color(Palette.accent).colspan(3).height(3*2).growX();
+                frame.image("blank").color(Palette.accent).colspan(3).height(3*2).growX();
                 frame.row();
                 frame.table("pane-2", blocksSelect -> {
                     blocksSelect.margin(4).marginTop(0);
@@ -260,7 +260,7 @@ public class PlacementFragment extends Fragment{
                     for(Category cat : Category.values()){
                         if(Recipe.getByCategory(cat).isEmpty()) continue;
 
-                        categories.addImageButton("icon-" + cat.name(), "clear-toggle",  16*2, () -> {
+                        categories.imageButton("icon-" + cat.name(), "clear-toggle",  16*2, () -> {
                             currentCategory = cat;
                             rebuildCategory.run();
                         }).group(group);
@@ -285,7 +285,7 @@ public class PlacementFragment extends Fragment{
             hint.table("button-edge-1", t -> {
                 t.margin(4);
                 t.label(() -> Bundles.get("text.placement.hint")).color(Color.WHITE);
-                t.addImageButton("icon-save", "clear-partial", 8*3, () -> {
+                t.imageButton("icon-save", "clear-partial", 8*3, () -> {
                     Schematic schematic = control.input(0).schematic;
                     if(schematic != null){
                         ui.showTextInput("$text.schematic.save", "$text.name", schematic.name(), name -> {

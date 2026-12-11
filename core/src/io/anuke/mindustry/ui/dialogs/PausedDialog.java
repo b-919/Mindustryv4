@@ -51,14 +51,14 @@ public class PausedDialog extends FloatingDialog{
             float dw = 210f;
             content().defaults().width(dw).height(50).pad(5f);
 
-            content().addButton("$text.back", this::hide).colspan(2).width(dw*2 + 20f);
+            content().button("$text.back", this::hide).colspan(2).width(dw*2 + 20f);
 
             content().row();
-            content().addButton("$text.unlocks", ui.unlocks::show);
-            content().addButton("$text.settings", ui.settings::show);
+            content().button("$text.unlocks", ui.unlocks::show);
+            content().button("$text.settings", ui.settings::show);
 
             content().row();
-            content().addButton("$text.savegame", () -> {
+            content().button("$text.savegame", () -> {
                 if(world.isOpenWorld() && world.chunks() != null && world.chunks().getSaveName() != null){
                     ui.loadLogic("$text.saveload", () -> {
                         try{
@@ -71,19 +71,19 @@ public class PausedDialog extends FloatingDialog{
                     save.show();
                 }
             }).disabled(s -> world.getSector() != null);
-            content().addButton("$text.loadgame", load::show).disabled(b -> Net.active() || world.isOpenWorld());
+            content().button("$text.loadgame", load::show).disabled(b -> Net.active() || world.isOpenWorld());
 
             content().row();
 
-            content().addButton("$text.hostserver", ui.host::show).disabled(b -> Net.active()).colspan(2).width(dw*2 + 20f);
+            content().button("$text.hostserver", ui.host::show).disabled(b -> Net.active()).colspan(2).width(dw*2 + 20f);
 
             content().row();
 
-            content().addButton("$text.claj.manage", ui.claj::show).disabled(b -> !Net.server()).colspan(2).width(dw*2 + 20f);
+            content().button("$text.claj.manage", ui.claj::show).disabled(b -> !Net.server()).colspan(2).width(dw*2 + 20f);
 
             content().row();
 
-            content().addButton("$text.quit", () -> {
+            content().button("$text.quit", () -> {
                 ui.showConfirm("$text.confirm", "$text.quit.confirm", () -> {
                     if(Net.client()) netClient.disconnectQuietly();
                     runExitSave();
@@ -95,11 +95,11 @@ public class PausedDialog extends FloatingDialog{
             content().defaults().size(120f).pad(5);
             float isize = 14f * 4;
 
-            content().addRowImageTextButton("$text.back", "icon-play-2", isize, () -> {
+            content().buttonRow("$text.back", "icon-play-2", isize, () -> {
                 hide();
             });
-            content().addRowImageTextButton("$text.settings", "icon-tools", isize, ui.settings::show);
-            content().addRowImageTextButton("$text.save", "icon-save", isize, () -> {
+            content().buttonRow("$text.settings", "icon-tools", isize, ui.settings::show);
+            content().buttonRow("$text.save", "icon-save", isize, () -> {
                 if(world.isOpenWorld() && world.chunks() != null && world.chunks().getSaveName() != null){
                     ui.loadLogic("$text.saveload", () -> {
                         try{
@@ -115,10 +115,10 @@ public class PausedDialog extends FloatingDialog{
 
             content().row();
 
-            content().addRowImageTextButton("$text.load", "icon-load", isize, load::show).disabled(b -> Net.active() || world.isOpenWorld());
-            content().addRowImageTextButton("$text.hostserver.mobile", "icon-host", isize, ui.host::show).disabled(b -> Net.active());
-            content().addRowImageTextButton("$text.claj.manage", "icon-host", isize, ui.claj::show).disabled(b -> !Net.server());
-            content().addRowImageTextButton("$text.quit", "icon-quit", isize, () -> {
+            content().buttonRow("$text.load", "icon-load", isize, load::show).disabled(b -> Net.active() || world.isOpenWorld());
+            content().buttonRow("$text.hostserver.mobile", "icon-host", isize, ui.host::show).disabled(b -> Net.active());
+            content().buttonRow("$text.claj.manage", "icon-host", isize, ui.claj::show).disabled(b -> !Net.server());
+            content().buttonRow("$text.quit", "icon-quit", isize, () -> {
                 ui.showConfirm("$text.confirm", "$text.quit.confirm", () -> {
                     if(Net.client()) netClient.disconnectQuietly();
                     runExitSave();

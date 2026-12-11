@@ -138,7 +138,7 @@ public class LogicExporter extends LogicBlock {
         LogicExporterEntity entity = tile.entity();
         table.add("$text.logic.exporter").row();//more uselesss text bc yes
 
-        table.addImageButton("icon-cancel", "clear-toggle", 24, () -> {
+        table.imageButton("icon-cancel", "clear-toggle", 24, () -> {
             setLogicTarget(null, tile, -1);
             entity.targetImporter = null;
         }).size(38).pad(1).get().setChecked(entity.targetPos == -1);

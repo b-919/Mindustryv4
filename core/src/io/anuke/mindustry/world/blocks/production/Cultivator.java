@@ -41,7 +41,7 @@ public class Cultivator extends Drill{
 
         stats.remove(BlockStat.drillTier);
         stats.add(BlockStat.drillTier, table -> {
-            table.addImage("grass1").size(8 * 3).padBottom(3).padTop(3);
+            table.image("grass1").size(8 * 3).padBottom(3).padTop(3);
             table.add(Blocks.grass.formalName).padLeft(3);
         });
     }

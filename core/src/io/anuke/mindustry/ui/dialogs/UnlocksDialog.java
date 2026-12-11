@@ -49,7 +49,7 @@ public class UnlocksDialog extends FloatingDialog{
             ButtonGroup<TextButton> group = new ButtonGroup<>();
             for(int i = 0; i < TechTree.all().size; i++){
                 String tree = TechTree.all().get(i);
-                trees.addButton(TechTree.localizedName(tree), "toggle", () -> {
+                trees.button(TechTree.localizedName(tree), "toggle", () -> {
                     selectedTree = tree;
                     rebuild();
                 }).update(b -> b.setChecked(tree.equals(selectedTree))).group(group).size(120f, 44f);
@@ -71,7 +71,7 @@ public class UnlocksDialog extends FloatingDialog{
 
             table.add("$content." + type.name() + ".name").growX().left().color(Palette.accent);
             table.row();
-            table.addImage("white").growX().pad(5).padLeft(0).padRight(0).height(3).color(Palette.accent);
+            table.image("white").growX().pad(5).padLeft(0).padRight(0).height(3).color(Palette.accent);
             table.row();
             table.table(list -> {
                 list.left();
@@ -96,9 +96,10 @@ public class UnlocksDialog extends FloatingDialog{
 
                     if(control.unlocks.isUnlocked(unlock)){
                         image.clicked(() -> Vars.ui.content.show(unlock));
-                        image.addListener(new Tooltip<>(new Table("button"){{
-                            add(unlock.localizedName());
-                        }}));
+                        image.addListener(new Tooltip<Table>(t -> {
+                            t.background("button");
+                            t.add(unlock.localizedName());
+                        }));
                     }
 
                     if((++count) % maxWidth == 0){

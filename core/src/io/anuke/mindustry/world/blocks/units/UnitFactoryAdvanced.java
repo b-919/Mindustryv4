@@ -181,7 +181,7 @@ public class UnitFactoryAdvanced extends Block{
         for (int i = 0; i < this.types.length; i++) {
             UnitType type = this.types[i];
             final int f = i;
-            ImageButton button = cont.addImageButton("white","clear-toggle", 24,
+            ImageButton button = cont.imageButton("white","clear-toggle", 24,
                     ()->Call.setUnitNumber(null, tile, f)).size(38).group(group).get();
             button.getStyle().imageUp = new TextureRegionDrawable(type.iconRegion);
             button.setChecked(entity.unitNumber == f);
