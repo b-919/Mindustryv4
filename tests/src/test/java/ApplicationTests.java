@@ -17,6 +17,7 @@ import io.anuke.mindustry.content.blocks.StorageBlocks;
 import io.anuke.mindustry.core.GameState.State;
 import io.anuke.mindustry.core.Logic;
 import io.anuke.mindustry.core.NetServer;
+import io.anuke.mindustry.core.WeatherState;
 import io.anuke.mindustry.core.World;
 import io.anuke.mindustry.entities.units.BaseUnit;
 import io.anuke.mindustry.entities.units.aiunit.UnitCommand;
@@ -68,6 +69,8 @@ public class ApplicationTests{
                     BundleLoader.load();
                     content.load();
                     content.initialize(Content::init);
+
+                    weather = new WeatherState();
 
                     module(logic = new Logic());
                     module(world = new World());
